@@ -3793,71 +3793,66 @@ day: the sixth table is "Under investigation", and EAO-77 is the row that draws 
 101 misses     =  60 Product + 41 Analyst + 0 Process
 ```
 
-**EAO-74 is the THIRD exception to the staging default, and it was caught the same way
-as the other two.** The row was staged `Product` / `Keyword Update` and its own
-`Comments` named the open question in terms -- whether the three carrying outlets
-(dailymelbournenews.com, melbournenewsnow.com, spacecoastwire.com) are in the vendor's
-monitoring network. Ankit Gupta answered on 26-Nov-2026: *"The sources do not seem to
-be part of the vendor network. I have raised the request with them to include it."*
-That is the EAO-53 wording almost exactly, so the Sub-type moves to `Source Coverage`
-on the owner's instruction of 30-Nov-2026. **The default's record is five right and
-three wrong, and every one of the three was settled by asking the monitored-outlet
-question rather than by reading non-capture as a cause.**
+**When a ticket establishes the capture bucket, APPLY IT, on the owner's instruction of
+30-Nov-2026.** `Source Coverage` and `Keyword Update` are a staging guess until somebody
+asks whether the carrying outlet is monitored; the moment the answer comes back the row
+moves, and it does not wait for a ruling. The owner's words when EAO-74 was held and
+proposed instead: *even it was a keyword miss earlier and changed to Source gap, we must
+change it immediately to source gap, vendor issue and product miss.* **A source gap means
+the news vendor is where the fix sits and the row is still a Product miss** -- those three
+go together and none of them is a judgement call once the evidence exists. The
+hold-and-propose rule is for `Root Cause`, `Missed_Flag` and `Issue Type` where the record
+does not settle it, not for a sub-type an engineer has just answered in terms.
 
-**It was also applied outside its own documented scope**, which is worth recording
-because the scope line is doing the real work: the default is written for bankruptcy,
-insolvency and utility misses, and this is flash flooding. The broader instruction --
-stage `Keyword Update` whenever the ticket does not answer the question -- is what
-actually got followed, and it has now been wrong three times. **Where the ticket is
-silent, the honest reading is that the bucket is unknown, not that it is the keyword
-one.**
+**EAO-74 is the worked example.** Nitin Rindhe put the three carrying outlets to Ankit
+Gupta on 25-Nov-2026 and he answered on the 26th: *"The sources do not seem to be part of
+the vendor network. I have raised the request with them to include it."* That is the
+EAO-53 wording, and the row moved to `Product` / `Source Coverage` with the remedy
+following to feed-receipt verification.
 
-**EAO-73's port-strike row is the worked example of a staged reading whose BOTH halves
-turned out false**, and of a `Missed_Flag` that moved on a platform finding rather than
-a ruling about scope. It was filed `People` / `WarRoom Creation`, `Missed_Flag` **No**,
-on the Caterpillar Spain precedent and on Customer Support's own check that the event
-was published as EventWatch news only **with no WarRoom for any customer**. The ticket
-settled it on 26-Nov-2026 and inverted both:
+**And keep the methodology off the record.** The first cut of that row's `Comments`
+carried a tally of how often the staging default had been right and a note that it had
+been used outside its documented scope. **A record card is read on a customer call** --
+it answers what happened to this customer and what is still owed, not how the
+classification was arrived at. The owner's reading was that it complicated a settled row.
+Precedent citations, field-by-field accounts of what moved and scores for this file's own
+rules belong here, not in a tracker cell.
 
-* A customer-specific WarRoom **was** created, on 19-Nov-2026 at 05:36 PST with the
-  bulletin, and for most customer orgs that is the date it carries.
-* Kishor Patil checked every org: **LUTRON ELECTRONICS, BOMBARDIER and INTERNATIONAL
-  MOTORS read 25-Nov-2026 and every other org reads 19-Nov**, with `event_writeup`
-  `event_details_id=185843` carrying a `created_date` of the 19th against a
-  `last_modified_date` of the 25th.
-* Sagar Date named the cause: *"These events were not created originally because of
-  CAN-3553 and were created later through the re-trigger mechanism."*
+**EAO-73's port-strike row is the same instruction on a platform finding.** It was filed
+`People` / `WarRoom Creation`, `Missed_Flag` **No**, on Customer Support's own check that
+the event published as EventWatch news only with no WarRoom for any customer. Both halves
+were wrong: a WarRoom was created on 19-Nov-2026 at 05:36 PST with the bulletin, and
+Sagar Date established that **CAN-3553** stopped the creation step for LUTRON ELECTRONICS,
+BOMBARDIER and INTERNATIONAL MOTORS, whose WarRooms the re-trigger mechanism created on
+the 25th. `Product` / `Platform Bug` on the CAN-3298 precedent, `Improvement VS Bug`
+**Bug**, `Reason` off `Missed WarRoom` to `Delayed WarRoom`, and the title off
+"No WarRoom Created", which the record's own evidence contradicts.
 
-So it is not a WarRoom decision at all. `Product` / `Platform Bug` on the CAN-3298
-precedent, `Improvement VS Bug` **Bug** because CAN-3553 names the defect and the
-re-trigger mechanism is what changed, routing and focus following the cause, and the
-`Reason` off `Missed WarRoom` to `Delayed WarRoom` because **a WarRoom exists and what
-failed is its timing**. The title moved with it: it read "No WarRoom Created" and that
-is now false on the record's own evidence.
+**`Missed_Flag` is Yes under the delivery test, and this is the first row whose flag moved
+on a PLATFORM finding** -- every earlier move turned on whether a notification was owed or
+on which actor decided; here the obligation and the decision were never in question and
+delivery ran six days behind the bulletin.
 
-**`Missed_Flag` moved to Yes on the owner's call, under the delivery test rather than
-any new ruling.** Reached late is a miss, and a WarRoom landing on the 25th for an
-event the customer chased on the 19th is late. **This is the first row whose flag moved
-on a PLATFORM finding** -- every earlier flag move turned on whether a notification was
-owed or on which actor decided; here the obligation and the decision were never in
-question and the delivery was six days behind the bulletin.
+**A finding on one row of a multi-event ticket is not a finding on its siblings.** EAO-73
+takes a row each for two events, and CAN-3553 was established for the Los Angeles and Long
+Beach WarRoom only. The FAA ground stop row keeps `People` / `WarRoom Creation` and
+`Missed_Flag` No, and its own question -- why no WarRoom was created for that event for any
+customer -- is still open. Its RCA exists (attached 26-Nov, with Nikhil Jain from the 27th)
+and **has not been shared**, so the status stays `Clarification Provided` and no cause from
+it is carried: it is a Jira attachment and unreadable from here.
 
-**Two accounts are missing from the book by construction, and that is correct.**
-BOMBARDIER and INTERNATIONAL MOTORS were hit by CAN-3553 on the same event and neither
-wrote in, so neither has a row -- a row is a customer email. **The cost is that the
-tracker understates this defect's reach by two accounts**, which is named on the row
-rather than left to be discovered.
+**Two accounts are missing from the book by construction and that is correct.** BOMBARDIER
+and INTERNATIONAL MOTORS were hit by CAN-3553 on the same event and neither wrote in, so
+neither has a row -- a row is a customer email. The cost is that the tracker understates
+that defect's reach by two accounts, and it is named on the row.
 
-**The FAA row was NOT settled by the same finding, and saying so on the record is the
-point.** EAO-73 covers two events and takes a row each; CAN-3553 was established for
-the Los Angeles and Long Beach WarRoom and nothing on the ticket extends it to the FAA
-ground stop. That row keeps `People` / `WarRoom Creation` and `Missed_Flag` No, and its
-own open question -- why no WarRoom was created for that event for any customer -- is
-still open. An RCA for it now exists (attached 26-Nov, with Nikhil Jain for review from
-the 27th) and **has not been shared**, so `Short Term Fix Status` stays
-`Clarification Provided` and no cause from it is carried: it is a Jira attachment and
-unreadable from here. **A finding on one row of a multi-event ticket is not a finding
-on its siblings.**
+**EAO-75 is the case no evidence can ever settle.** Ankit Gupta reported on 24-Nov-2026
+that the articles are about 1.5 years old against a vendor retention window of 100 days,
+so why the feeds were not captured cannot be established by anyone. Its `Keyword Update`
+stands as a default that is permanently untestable, and the row says so rather than
+implying the classification was investigated. **That is the one shape where a staged
+bucket is the final answer**; everywhere else the question has an answer and it is usually
+a day away.
 
 **Baseline on 30-Nov-2026:**
 
