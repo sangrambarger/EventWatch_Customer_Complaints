@@ -4417,10 +4417,14 @@ genuinely different: every field whatever the checkbox is set to, including the
 (`customer_tracker_visible.csv`), so a saved file or a script that reads one does not
 break on the move.
 
-**The CSV header keeps `Missed_Flag` where the grid prints `Confirmed miss`**, and that
-is the existing convention rather than an oversight -- `DISPLAY_NAMES` renames exactly
-that one column for the screen, and the download carries the tracker's own column names
-so a file opened in Excel matches the CSV it came from. Filtering
+**Both downloads on this page rename through `DISPLAY_NAMES`, so the CSV header is what
+the screen said**, on the owner's instruction of 30-Nov-2026. It shipped the other way
+for one commit -- the grid printed `Confirmed miss` and the file said `Missed_Flag` --
+on the reading that a download should carry the tracker's own column names. **The reader
+downloading a table is downloading the thing in front of them**, and a header they have
+to translate back is the same fault as a label that needs a hover. One column is
+affected, and the record card already named it `Confirmed miss`, so the page now says it
+three times the same way instead of twice. Filtering
 stays in the sidebar on purpose, so what this page shows is always the same population as
 every other tab.
 
