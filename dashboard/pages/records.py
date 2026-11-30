@@ -55,6 +55,15 @@ def render(df, filtered, selected_page):
     st.caption("Every value is shown in full: the grid scrolls sideways, and the few long text "
                "cells that run past five lines scroll inside the cell rather than stretching the "
                "row. Open one email below to read it on its own.")
+    # The button for THIS table sits under THIS table, which is what every other table on
+    # the page already does. Its download used to live in the Export section at the foot,
+    # a hundred lines and five sections below the grid it belonged to, so a reader looking
+    # at the records could not find it and reported the table as not downloadable.
+    # It exports `view`, the frame the grid is built from, so the file is what is on
+    # screen: the sidebar filters, the date range and the Show all fields checkbox all
+    # apply. The one header that differs is Missed_Flag, which the grid renames to
+    # Confirmed miss for the screen and the CSV keeps as the tracker's own column name.
+    downloads(view, "customer_tracker_visible")
 
     # Counted, not typed. A prose figure that has to be remembered is a prose figure that
     # goes stale, which is the whole fault this tab exists to fix.
@@ -156,11 +165,14 @@ def render(df, filtered, selected_page):
             columns=["Field", "Value"])
         styled_table(detail, variant="record")
 
-    add_section("Export", "Both downloads follow the sidebar filters and the date range, "
-                "so what you take away is what you are looking at.")
-    c1, c2 = st.columns(2)
-    c1.download_button("Download visible columns", view.to_csv(index=False).encode(),
-                       "customer_tracker_visible.csv", "text/csv")
-    c2.download_button("Download every field", page.drop(columns=[STAGED_FLAG], errors="ignore").to_csv(index=False).encode(),
+    # "Download visible columns" stood here and is gone: it exported `view`, which is
+    # byte-for-byte what the button under the grid now gives, and two buttons producing
+    # one file under two names is a thing a reader has to reconcile. This one survives
+    # because it is genuinely different -- every field on the record whatever the
+    # Show all fields checkbox is set to, including the Month_Sort key the grid never shows.
+    add_section("Export", "The download follows the sidebar filters and the date range, "
+                "so what you take away is what you are looking at. The table above has its "
+                "own button for the columns on screen.")
+    st.download_button("Download every field", page.drop(columns=[STAGED_FLAG], errors="ignore").to_csv(index=False).encode(),
                        "customer_tracker_full_filtered.csv", "text/csv")
     manual_entry_form(df)

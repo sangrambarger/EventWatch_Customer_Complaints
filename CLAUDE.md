@@ -4397,7 +4397,30 @@ click away in the record card. It does, but **68 of 114 `Comments` run past 110
 characters**, so nearly every row showed a sentence that stopped mid-thought and the
 column a reader most wants to read was the one least readable. Wrapping costs row height;
 that is the honest price of showing the whole value. A record picker below the grid still
-opens any one record as a `variant="record"` card. Filtering
+opens any one record as a `variant="record"` card.
+
+**The grid's own download sits under the grid**, which is what every other table on this
+page already did. Its button used to live in an `Export` section at the foot, a hundred
+lines and five sections below the table it belonged to, past the record picker -- so a
+reader looking at the records could not find it and reported the first table as not
+downloadable. **A control for a table belongs beside that table**; a section called
+Export is where a reader looks for something else, and distance from the thing is what
+made a working button invisible. It calls `downloads(view, ...)`, the frame the grid is
+built from, so the sidebar filters, the date range and the `Show all fields` checkbox
+all apply to the file.
+
+**`Download visible columns` went with it, because it produced the same bytes.** It
+exported the same `view` under a second filename, and two buttons for one download is
+something a reader has to reconcile. The surviving `Export` button is the one that is
+genuinely different: every field whatever the checkbox is set to, including the
+`Month_Sort` key the grid never shows. **The filename is unchanged**
+(`customer_tracker_visible.csv`), so a saved file or a script that reads one does not
+break on the move.
+
+**The CSV header keeps `Missed_Flag` where the grid prints `Confirmed miss`**, and that
+is the existing convention rather than an oversight -- `DISPLAY_NAMES` renames exactly
+that one column for the screen, and the download carries the tracker's own column names
+so a file opened in Excel matches the CSV it came from. Filtering
 stays in the sidebar on purpose, so what this page shows is always the same population as
 every other tab.
 
