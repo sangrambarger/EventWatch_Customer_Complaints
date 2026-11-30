@@ -61,9 +61,9 @@ def render(df, filtered, selected_page):
     # at the records could not find it and reported the table as not downloadable.
     # It exports `view`, the frame the grid is built from, so the file is what is on
     # screen: the sidebar filters, the date range and the Show all fields checkbox all
-    # apply. The one header that differs is Missed_Flag, which the grid renames to
-    # Confirmed miss for the screen and the CSV keeps as the tracker's own column name.
-    downloads(view, "customer_tracker_visible")
+    # apply -- and the HEADERS are the screen's too, DISPLAY_NAMES applied, so a reader
+    # who downloads what they are looking at gets a column called what the page called it.
+    downloads(view.rename(columns=DISPLAY_NAMES), "customer_tracker_visible")
 
     # Counted, not typed. A prose figure that has to be remembered is a prose figure that
     # goes stale, which is the whole fault this tab exists to fix.
@@ -173,6 +173,8 @@ def render(df, filtered, selected_page):
     add_section("Export", "The download follows the sidebar filters and the date range, "
                 "so what you take away is what you are looking at. The table above has its "
                 "own button for the columns on screen.")
-    st.download_button("Download every field", page.drop(columns=[STAGED_FLAG], errors="ignore").to_csv(index=False).encode(),
+    st.download_button("Download every field",
+                       page.drop(columns=[STAGED_FLAG], errors="ignore")
+                           .rename(columns=DISPLAY_NAMES).to_csv(index=False).encode(),
                        "customer_tracker_full_filtered.csv", "text/csv")
     manual_entry_form(df)
