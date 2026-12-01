@@ -1998,10 +1998,18 @@ def miss_rate_note(frame, thin=THIN_TYPE):
     seen = int(top["An analyst saw it"])
     where = (f"{never} of them never reached us" if never >= seen
              else f"{seen} of them were seen by an analyst")
-    nthin = int(frame["Thin"].sum())
-    tail = (f" {nthin} type(s) under {thin} emails sit below the rule, with their own base "
-            f"on each bar: one record moves a rate like that by a fifth."
-            if nthin else "")
+    # Only the thin types that actually CARRY a miss are flagged on the bar, so only
+    # those are counted here: a thin type at zero reads `none missed` beside its base,
+    # and counting it under a sentence about a rate one record could move would have
+    # the caption describing a flag the chart does not draw.
+    flagged = int((frame["Thin"] & frame["Misses"].gt(0)).sum())
+    clean = int((frame["Thin"] & frame["Misses"].eq(0)).sum())
+    tail = (f" Below the rule: {plural(flagged, 'type')} under {thin} emails, each with its "
+            f"own base on the bar, because one record moves a rate like that by a fifth."
+            if flagged else "")
+    if clean:
+        tail += (f" A further {plural(clean, 'type')} under {thin} emails with no miss at "
+                 f"all, marked none missed rather than given a rate.")
     return (f"**{esc(str(top['Event type']))} is the worst of them: "
             f"{int(top['Misses'])} of {int(top['Emails'])} emails, {top['Rate'] * 100:.0f}%, "
             f"and {where}.** Each bar is that type's miss rate, split by where the miss "

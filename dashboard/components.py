@@ -1020,7 +1020,15 @@ def rate_bar(frame, title="", x_title="Share of that type's emails that were a m
     # The base on the end of every bar, and the thin flag beside it. A type under
     # THIN_TYPE emails is still drawn in full and still ranked, below the rule -- the
     # alternative is the silent `top=N` this dashboard refuses everywhere else.
-    ends = [f"  {int(m)} of {int(e)}" + ("  · few emails" if bool(t) else "")
+    #
+    # A thin type with NO misses reads `none missed`, never `few emails`. The flag is a
+    # warning that one record would move the rate by a fifth, which is true of a thin
+    # type running at 60% and says nothing about one running at zero: `0 of 3 · few
+    # emails` reads as a figure the page could not establish, on a chart titled which
+    # events we are worst at, when the honest reading is that we got all three right.
+    ends = [f"  {int(m)} of {int(e)}"
+            + ("  · none missed" if not int(m)
+               else "  · few emails" if bool(t) else "")
             for m, e, t in zip(frame["Misses"], frame["Emails"], frame["Thin"])]
     fig.add_scatter(y=rows, x=[float(r) for r in frame["Rate"]], mode="text", text=ends,
                     textposition="middle right", cliponaxis=False,

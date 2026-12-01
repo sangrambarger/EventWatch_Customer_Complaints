@@ -1851,6 +1851,24 @@ opens, and a rate on four emails moves twenty-five points on one record. The bar
 `· few emails` beside the base. **This is not the silent `top=N` this file refuses**: the
 rows are on screen with their denominators, which is the whole difference.
 
+**A thin type with NO miss reads `· none missed`, never `· few emails`**, on the owner's
+reading of 01-Dec-2026. The flag is a warning that one record would move the rate by a
+fifth -- true of a thin type running at 60% and saying nothing about one running at zero.
+`0 of 3 · few emails` reads as a figure the page could not establish, on a chart titled
+which events we are worst at, when what it actually says is that we got all three right.
+**A caveat on a clean row reads as missing data**, which is the same fault as a grey
+residue slice nobody can act on: a reader cannot tell "we have no number" from "the
+number is zero". Six event types are in that state today -- Earthquake 0 of 3,
+Hurricane/Typhoon 0 of 3, Platform/Data Quality 0 of 2, and Leadership Transition,
+Counterfeit and Price Fluctuation at 0 of 1.
+
+`miss_rate_note()`'s tail counts **only the thin types that still carry the flag**, and
+names the clean ones in a second clause. Counting all of them under a sentence about a
+rate one record could move would have the caption describing a flag the chart no longer
+draws -- the same mismatch as a chart whose segments add to one total under a caption
+naming another. It writes `plural()`, not `type(s)`, which the first cut of that line got
+wrong on a page this file has already ruled may not print `miss(es)`.
+
 The x axis is pinned to 0-100% and never autoscaled: an axis that stops at the worst row
 makes 88% look like the whole bar and hides how much room is left. `smoke_app.EXPECTED`
 for the summary went `(10, 7)` to `(11, 8)` -- a matched pair. No audit registration was
