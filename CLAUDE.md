@@ -3880,6 +3880,28 @@ a day away.
 102 misses     =  61 Product + 41 Analyst + 0 Process
 ```
 
+**EAO-78 is the staging default working exactly as the 30-Nov rule describes, inside
+one day.** Ford raised the Tugcelik Aluminyum concordat on 01-Dec-2026 and the row was
+proposed `Product` / `Keyword Update` under the insolvency default, with the carrying
+outlet named as the open question in its own `Comments`. Nitin Rindhe put the three
+Turkish outlets to Ankit Gupta on the 2nd and he answered the same day: *"This seems to
+be a source miss. I have raised the request with the vendor to include it."* So the row
+was appended as `Product` / `Source Coverage` and never carried the keyword reading at
+all -- the default was a proposal that the evidence overtook before it was written down.
+
+**Asking the question is what makes the default cheap.** The guess costs nothing when
+somebody puts the outlets to engineering the next morning; it costs a correction round
+when nobody does, which is the EAO-54 history this rule was written out of. The vendor
+has not confirmed adding the three outlets, and that is named on the row rather than
+left to be noticed -- the row is `Pending`, so the daily re-check still carries it.
+
+**The staging default's record is now five right and three wrong**: EAO-41, EAO-42,
+EAO-52 and both EAO-54 rows, against EAO-53, the BorgWarner / Tecmaplast insolvency and
+EAO-78. It is still a good default and the trend is worth reading rather than smoothing
+over: **all three exceptions are source gaps, and all three were caught by somebody
+asking whether the carrying outlet is monitored.** That question, not the default, is
+what settles these rows.
+
 **Ford's November now reads five complaints and five misses** -- EAO-58, EAO-65,
 EAO-67, EAO-76 and EAO-77 -- which is the figure Ford quoted when they said the
 dashboard showed four. Two separate causes produced that gap and only one was a sync
@@ -4727,3 +4749,17 @@ If a resave already happened, restore the four `cm="1"` attributes and
   CSV-only deploy path has no workbook, and a JSON that ships with the app cannot fail
   to load. It replaced a hardcoded dict that had drifted badly -- no Event type or
   Sub-type section at all, and a `Confidence` term the tracker never had.
+
+**Baseline on 03-Dec-2026, after EAO-78:**
+
+```
+155 emails     = 125 complaints + 30 inquiries
+125 complaints = 103 confirmed misses + 22 process issues
+103 misses     =  62 Product + 41 Analyst + 0 Process
+```
+
+**December is the first month to draw a panel, so `audit_pages.py`'s month dialogs went
+10 to 12 over two weeks and neither step is a gate moving.** That count is the number of
+months the tracker holds records for; it rises the first time a month gains a row and
+nothing else makes it move. Read it the way the `Under investigation` table is read --
+a property of the data on the day, not of the page.
