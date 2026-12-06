@@ -4763,3 +4763,83 @@ If a resave already happened, restore the four `cm="1"` attributes and
 months the tracker holds records for; it rises the first time a month gains a row and
 nothing else makes it move. Read it the way the `Under investigation` table is read --
 a property of the data on the day, not of the page.
+
+**EAO-79 and EAO-80 were staged on 06-Dec-2026, and EAO-81 was held.** All three arrived
+with an RCA already attached to the ticket and **not one of those documents is readable
+from here** -- the 403 this file already records. So two rows went in carrying their
+best-evidenced classification and the open question in their own `Comments`, and the
+third waited on the owner.
+
+* **EAO-79** (Western Digital, cargo warehouse congestion at Bangkok Suvarnabhumi, BFS
+  facility) is `Process` / `Process Clarification`, **Inquiry**, `Missed_Flag` **No**,
+  `Port Disruption`. The customer asked what exists rather than asserting a failure,
+  which is the inquiry test, and Customer Support found no alert and no WarRoom. **The
+  `Event type` follows the Kandla Port row** -- cargo congestion at a port of entry,
+  which an air cargo terminal is; the three `Transport Disruption` rows are all the FAA
+  ground stop, an air-traffic event rather than a freight terminal.
+* **EAO-80** (Ford, acrylonitrile plant shutdowns and reduced production in China) is
+  `Product` / `Keyword Update`, **Complaint**, `Missed_Flag` **Yes**, `Supply Shortage`
+  -- the same `Event type` the TSMC capacity, Murata discontinuation and gallium export
+  rows carry. Jilin Petrochemical is linked to Ford through PETROCHINA JILIN PE under an
+  active Tier 1, which is what makes a notification arguably owed, against no confirmed
+  production impact and a *scheduled* shutdown.
+
+**The staging default was used outside its documented scope on EAO-80, and that is
+named rather than hidden.** It is written for bankruptcy, insolvency and utility misses;
+this is a chemical-plant maintenance event carried by **ChemAnalyst, a niche trade
+publication** rather than a mainstream outlet, which makes a source gap materially more
+plausible here than on a row like EAO-77. The carrying-outlet question still decides it.
+
+**`validate.py` now warns on EAO-79 and that warning is the rule working.** Its
+`Sub-type` is `Process Clarification`, so the row is not entry-stage and
+`model_classification` asks what the model called the feed first -- and nobody has
+written it down, because the answer is in the attachment. **Blank is the honest value
+and the warning is a worklist entry**, which is exactly what that rule was built to be.
+EAO-80 is not asked: `Keyword Update` is entry-stage and its blank is correct by
+construction.
+
+**EAO-81 (Caterpillar, thirteen Colombia security incidents) is held, and it is the one
+row that is already settled in readable text.** Nitin answered on 04-Dec in full: the
+incidents did not meet the EventWatch notification threshold, which publishes on
+actionable supply chain risk, and the one that did -- the attack on power infrastructure
+blacking out five departments -- got a WarRoom on 25-Nov. That is the HPE SEC shape and
+it reads as `Process` / `Process Clarification`, **Inquiry**, `Missed_Flag` No. Two
+things stop it going in without a ruling:
+
+* **`Colombia` is in neither `COUNTRY_ISO` nor `COUNTRY_LATLON`**, so `validate.py`'s
+  `country_iso` rule fails outright on the row. **Appending it is a code change riding
+  on a data append**, which is not what a staged row normally is.
+* **The `Event type` has no good fit.** Explosive and drone attacks on toll stations, a
+  police command and an army battalion are neither `Protest/Riot` nor comfortably
+  `Geopolitical`, and this file's rule is that the portal decides, never the tracker.
+
+**One ticket, one row, thirteen incidents** -- unlike EAO-39 and EAO-54, where each event
+needed its own assessment, this is one email asking one question that got one answer.
+
+**Baseline on 06-Dec-2026:**
+
+```
+157 emails     = 126 complaints + 31 inquiries
+126 complaints = 104 confirmed misses + 22 process issues
+104 misses     =  63 Product + 41 Analyst + 0 Process
+```
+
+## The container is Python 3.13, and `python3` is not it
+
+**A rebuild on 06-Dec-2026 left `python3` resolving to 3.11.18 while every dependency
+sat under `/usr/local/bin/python3.13`**, so all four gates died with
+`ModuleNotFoundError: No module named 'pandas'` on a tracker that was perfectly fine.
+`pip install -r requirements.txt` then reports "Requirement already satisfied" for
+everything, which reads as success and changes nothing -- it is installing into 3.13,
+which already had them.
+
+**Call `python3.13` explicitly.** `python3 scripts/validate.py` is the command this file
+has printed since the beginning and it is the one that fails; check
+`python3 -V` against `python3.13 -V` before concluding anything about the data.
+
+**Playwright is separate and needs installing per interpreter.** The container ships
+Chromium at `/opt/pw-browsers/chromium` and a Node playwright, but the **Python** package
+is not there after a rebuild, so `smoke_app.py` exits with "playwright is not installed"
+-- which is a gate reporting its own absence rather than a page fault.
+`python3.13 -m pip install playwright` fixes it, and **`playwright install` must not be
+run**: it fetches a second browser that the pinned `CHROMIUM` path will not find.
