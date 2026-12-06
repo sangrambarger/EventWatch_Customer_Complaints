@@ -4309,41 +4309,78 @@ misses, Regulatory Change at 3, and five more at 1, every one of them zero sourc
 is the silent `top=N` this file refuses, wearing a sort order instead of a cap. It ranks
 on `Never reached us` and lists every type that has one.
 
-**The picture is a HEATMAP and explicitly not a bar chart, on the owner's ask of
-06-Dec-2026 -- and a bar was the wrong form here anyway.** The section already carries
-the country flow, and a reader arrives from the event-type and month charts; a third
-ranked bar would be the same shape saying a third thing, which is the pair this page
-removed once already.
+**The picture is a DUMBBELL, and THREE forms were built before it -- a bar, a scatter
+and a heatmap -- each refused for a different reason.** The owner's ask on 06-Dec-2026
+was "not a bar chart", then "no, I do not want a heatmap"; what the two rejections
+leave is the form that answers this block's own question best, which is worth recording
+because the sequence looks like trial and error and each step actually removed one.
+
+**A BAR was wrong before the ask.** The section already carries the country flow, and a
+reader arrives from the event-type and month charts; a third ranked bar would be the
+same shape saying a third thing, which is the pair this page removed once already.
 
 **A SCATTER was the first candidate and the data refuses it.** Source gap against
 keyword gap on two axes is the natural picture of "which of the two do I buy", and these
 are small integers: **five event types sit on (0, 1) and two more share (1, 1)**. Seven
 of fourteen would have been one smear -- the label collision already recorded against the
-world map -- and jittering them apart invents precision the counts do not have. **On a
-grid a tie is two cells of one shade, which is what a tie IS.**
+world map -- and jittering them apart invents precision the counts do not have.
 
-**It introduces no new hue and no new function.** `heatmap()` is the sub-type matrix's
-own, and `BLUE_RAMP` is the dashboard's own ramp. **The ramp is legal here for the
-reason it is banned on the nominal bars**: `z` is a quantity on a matrix rather than a
-fade restating a bar's own length, and `text_auto` prints the figure in every cell, so
-nothing rests on colour alone. `heatmap()` gained a `unit` argument for it -- the hover
-is read on its own, and "12 record(s)" over a grid of confirmed misses is a different
-claim from 12 misses.
+**A HEATMAP shipped for one commit and its defect is the general one about ramps.** It
+survived the collisions, but a ramp is set by its largest cell: **Bankruptcy at 12
+flattened every value from 1 to 5 into near-identical darks**, so the colour channel
+carried exactly one fact and the other twenty-seven cells were read off their printed
+numbers. That is a grid of figures wearing a chart's clothes. **A sequential ramp over
+a range with one dominant value encodes the dominance and nothing else** -- and a log or
+rank scale to spread them would make 1 and 12 look comparable on the one picture built
+to say they are not.
 
-**The one cost, stated rather than papered over: Bankruptcy's 12 sets the scale, so the
-1-to-5 cells compress into near-identical darks.** The colour channel therefore carries
-one fact -- that a single event type dominates the source gaps -- and the rest is read
-off the printed numbers. That dominance *is* the finding, which is why the compression
-is acceptable here and would not be on a grid whose cells were all of a size. **Do not
-reach for a log or rank scale to spread them**: it would make 1 and 12 look comparable
-on the one chart built to say they are not.
+**What the dumbbell does that none of the three did: the GAP is the finding.** The dot
+further right names the gap to spend against, and the distance between the two is how
+lopsided that choice is -- Supply Shortage's 0-to-4 is a long line and Legal Action's
+1-and-1 is a point, which is the whole decision at a glance. A bar pair makes a reader
+compare two lengths from a shared origin instead. And each type owns a ROW, so the ties
+that killed the scatter are two marks on one line with nothing hidden.
+
+**It introduces no new hue.** The two gap colours are the miss-bucket chart's own
+(`Source Coverage` is `BLUE_RAMP[4]`, `Keyword Update` the step below). They are read
+from `styles` rather than from `MISS_BUCKETS`, **which is the import-graph rule applied
+rather than worked around**: `MISS_BUCKETS` lives in `metrics`, `metrics` imports
+`components`, and reaching back for it would close the one loop this package does not
+have. `RATE_PARTS` already sits in `components` for the same reason -- a segment colour
+is a DRAWING decision.
+
+**The keyword marker is HOLLOW, and a screenshot is what forced it.** Two steps of one
+ramp read as two distinct bars on the miss-bucket chart and as **one colour at 10px**:
+the legend swatches were barely distinguishable, so marker SIZE was carrying the whole
+encoding and a reader meeting the chart cold had nothing to learn it from. An outline is
+a shape rather than a hue, so it costs the one-palette rule nothing -- and it nests
+exactly on a tie, the small ring sitting inside the large disc with both values legible
+at one point. Five rows need that today.
+
+**Every row prints both counts at its right edge** (`12 source · 3 keyword`), which is
+`flow_bar()`'s outside total applied to the same problem for the same reason: a 0 and a
+1 are about eight percent of this axis apart, so labels beside the dots would collide on
+exactly the rows a reader most wants to check. The words name which mark is which, so
+the row reads without the legend.
+
+**The axis is padded for those labels and its TICKS are capped at the data.** Left to
+plotly the scale printed 14 and 16 under a chart whose largest value is 12, which reads
+as room the data could occupy -- a reader judging Bankruptcy against an axis that goes
+further than anything ever has.
+
+**`gap_dumbbell()` draws the figure and returns it, which is `heatmap()`'s contract and
+not an accident.** Every chart function in `components` renders itself and hands the
+figure back for `downloads()` to attach. The first cut returned without drawing, and
+**`smoke_app` failed with both pages one chart short** -- which is exactly what those
+minimums are for, and the one fault in this block that no amount of reading the diff
+would have caught.
 
 **`smoke_app.EXPECTED` moved as TWO matched pairs, in two commits.** Tables 8 to 9 on
 the Executive Summary and 20 to 21 on Analysis when the table landed; charts 11 to 12
 and 12 to 13 when the picture did. It is ONE renderer on two pages, so a lone increment
 would mean the block reached one page only -- for a shared renderer that is a bug, not a
 design. The audit's reconciled counts and its "not rendered" of 3 are unmoved by the
-chart, which is correct: a heatmap draws no `excel-table`, so there is nothing new to
+chart, which is correct: a dumbbell draws no `excel-table`, so there is nothing new to
 reconcile.
 
 **The filters name the things the pages name, and nothing else.** `Severity`,
