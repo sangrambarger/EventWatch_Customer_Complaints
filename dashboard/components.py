@@ -471,6 +471,98 @@ def stacked_bar(frame, label_col, parts, colours, title="", x_title="Records", r
     return fig
 
 
+# The two entry-stage gaps already have one colour each on this dashboard: the
+# miss-bucket chart gives `Source Coverage` BLUE_RAMP[4] and `Keyword Update` the step
+# below it, as one family, because both mean "it never reached a person". They are read
+# from `styles` here rather than from `MISS_BUCKETS`, which is `metrics` -- and
+# `metrics` imports `components`, so reaching back for it would close the import loop
+# this package has no cycle in. That is the rule applied, not worked around: a segment
+# colour is a DRAWING decision, which is why `RATE_PARTS` already sits here and takes
+# its two steps from the same place. Marker sizes ride along, because the larger one
+# has to be the source dot for a tie to nest rather than hide.
+# The keyword dot is HOLLOW rather than a second filled hue, which a screenshot forced.
+# Two steps of one ramp read as two bars on the miss-bucket chart and as one colour at
+# 10px: the swatches in the legend were barely distinguishable, so SIZE was carrying the
+# whole distinction and a reader meeting the chart cold had nothing to learn it from.
+# An outline is a shape, not a hue, so it costs the one-palette rule nothing -- and it
+# nests exactly on a tie, where the small ring sits inside the large disc and both
+# values are visible at one point. Five rows need that today.
+GAP_PARTS = (("Source gap", BLUE_RAMP[4], 15, True), ("Keyword gap", BLUE_RAMP[3], 11, False))
+
+
+def gap_dumbbell(grid, title="", x_title="Confirmed misses"):
+    """One ROW per event type, two dots: the source gap and the keyword gap.
+
+    **Not a bar, on the owner's ask of 06-Dec-2026, and not a heatmap either** -- the
+    grid was built first and refused. What is left after both is the classic form for
+    two values on one category, and it happens to be the one that answers this block's
+    question directly: the dot that sits further right is the gap to spend against, and
+    the DISTANCE between them is how lopsided that choice is. A bar pair makes a reader
+    compare two lengths from a shared origin; here the gap itself is the finding.
+
+    **It also survives the data that killed the scatter.** Five event types sit on
+    (0, 1) and two more on (1, 1), which collides as points on a plane -- but each type
+    owns a row here, so a tie is two dots on ONE line and nothing is hidden. The source
+    marker is drawn larger than the keyword one so that where the two values are equal
+    the smaller nests inside rather than vanishing behind it.
+
+    **Every row prints both counts at its right edge**, which is `flow_bar()`'s outside
+    total applied to the same problem for the same reason: a 0 and a 1 are about eight
+    percent of this axis apart, so labels beside the dots would collide on exactly the
+    rows a reader most wants to check. The words name which is which, so the row reads
+    without the legend and nothing rests on colour alone.
+    """
+    if grid is None or grid.empty:
+        st.info("Chart cannot be rendered because required fields are missing: Event type.")
+        return None
+    rows = list(grid.index.astype(str))
+    src = [int(v) for v in grid["Source gap"]]
+    kwd = [int(v) for v in grid["Keyword gap"]]
+    fig = go.Figure()
+    # The connector first, so the dots sit on top of it rather than under it.
+    for name, a, b in zip(rows, src, kwd):
+        fig.add_trace(go.Scatter(x=[min(a, b), max(a, b)], y=[name, name], mode="lines",
+                                 line=dict(color="#303846", width=3),
+                                 hoverinfo="skip", showlegend=False))
+    for (label, hue, size, filled), values in zip(GAP_PARTS, (src, kwd)):
+        fig.add_trace(go.Scatter(
+            x=values, y=rows, mode="markers", name=label,
+            marker=dict(color=hue if filled else "#1b1f26", size=size,
+                        line=dict(width=0 if filled else 2.4, color=hue)),
+            hovertemplate="%{y}<br>" + label + ": %{x}<extra></extra>"))
+    widest = max(src + kwd + [1])
+    fig.add_trace(go.Scatter(
+        x=[widest * 1.04] * len(rows), y=rows, mode="text",
+        text=[f"{a} source · {b} keyword" for a, b in zip(src, kwd)],
+        textposition="middle right", textfont=dict(size=12, color="#b6beca"),
+        hoverinfo="skip", showlegend=False))
+    # The axis is padded to the right to hold the end labels, and its TICKS are capped
+    # at the data instead of running on through that padding. Left to plotly the scale
+    # printed 14 and 16 under a chart whose largest value is 12, which reads as room the
+    # data could occupy -- a reader judging how bad Bankruptcy is against an axis that
+    # goes further than anything ever has.
+    step = 1 if widest <= 6 else 2
+    fig.update_xaxes(range=[-widest * .05, widest * 1.44], tickfont=dict(size=12, color="#f3f4f6"),
+                     tickmode="array", tickvals=list(range(0, widest + 1, step)),
+                     gridcolor="#303846", title=x_title, zeroline=False)
+    fig.update_yaxes(autorange="reversed", tickfont=dict(size=13, color="#f3f4f6"),
+                     gridcolor="#303846", title="")
+    fig.update_layout(template="plotly_dark", plot_bgcolor="#1b1f26", paper_bgcolor="#1b1f26",
+                      font=dict(color="#f3f4f6", size=13), title=title,
+                      title_y=.985, title_yanchor="top", title_x=0,
+                      legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0,
+                                  font=dict(size=12)),
+                      hovermode="closest",
+                      margin=dict(l=20, r=30, t=92 if title else 30, b=36),
+                      height=max(340, len(rows) * 36 + 140))
+    # Drawn here and returned, which is `heatmap()`'s contract and not an accident:
+    # every chart function in this module renders itself and hands the figure back for
+    # `downloads()` to attach. Returning without drawing cost a smoke_app failure --
+    # both pages came up one chart short, which is exactly what that minimum is for.
+    st.plotly_chart(fig, width="stretch")
+    return fig
+
+
 def ranked_bar(frame, label_col, value_col, colours=None, title="", x_title="Records",
                height_per=38):
     """One bar per category, longest first, each in its own colour.
