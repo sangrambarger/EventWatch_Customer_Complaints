@@ -4287,6 +4287,65 @@ country is on it on purpose, which is the same rule the event-type chart carries
 a region view is wanted, which costs no schema change and cannot drift from the country
 beside it.
 
+## Which kinds of event never arrived
+
+**`entry_stage_by_event_type()` splits the two entry-stage gaps BY EVENT TYPE, and it
+sits in the country section because it answers the other half of the same question.**
+`country_insight()` already says which *regions* never had the story; this says which
+*kinds of event*. Both exist for one decision -- a vendor network to widen is not an
+algorithm to teach -- and `Source Coverage` against `Keyword Update` is exactly the pair
+Product has to separate before spending.
+
+**It is genuinely absent elsewhere, which was checked before it was built.**
+`miss_rate_by_event_type()` on the Executive Summary draws `Never reached us` as ONE
+segment, which is right for its own question (what are we worst at) and fuses the two
+gaps. The miss-bucket chart splits them and carries no event type. The heatmap on
+Analysis crosses `Sub-type` with `Root Cause`, not with the event.
+
+**Every event type with ANY entry-stage miss is on it, all fourteen, and the ranking is
+why that matters.** Ranked by source gap alone -- the obvious cut, and the one I showed
+in chat first -- **seven types drop off the bottom**: Supply Shortage at 4 keyword
+misses, Regulatory Change at 3, and five more at 1, every one of them zero source. That
+is the silent `top=N` this file refuses, wearing a sort order instead of a cap. It ranks
+on `Never reached us` and lists every type that has one.
+
+**The picture is a HEATMAP and explicitly not a bar chart, on the owner's ask of
+06-Dec-2026 -- and a bar was the wrong form here anyway.** The section already carries
+the country flow, and a reader arrives from the event-type and month charts; a third
+ranked bar would be the same shape saying a third thing, which is the pair this page
+removed once already.
+
+**A SCATTER was the first candidate and the data refuses it.** Source gap against
+keyword gap on two axes is the natural picture of "which of the two do I buy", and these
+are small integers: **five event types sit on (0, 1) and two more share (1, 1)**. Seven
+of fourteen would have been one smear -- the label collision already recorded against the
+world map -- and jittering them apart invents precision the counts do not have. **On a
+grid a tie is two cells of one shade, which is what a tie IS.**
+
+**It introduces no new hue and no new function.** `heatmap()` is the sub-type matrix's
+own, and `BLUE_RAMP` is the dashboard's own ramp. **The ramp is legal here for the
+reason it is banned on the nominal bars**: `z` is a quantity on a matrix rather than a
+fade restating a bar's own length, and `text_auto` prints the figure in every cell, so
+nothing rests on colour alone. `heatmap()` gained a `unit` argument for it -- the hover
+is read on its own, and "12 record(s)" over a grid of confirmed misses is a different
+claim from 12 misses.
+
+**The one cost, stated rather than papered over: Bankruptcy's 12 sets the scale, so the
+1-to-5 cells compress into near-identical darks.** The colour channel therefore carries
+one fact -- that a single event type dominates the source gaps -- and the rest is read
+off the printed numbers. That dominance *is* the finding, which is why the compression
+is acceptable here and would not be on a grid whose cells were all of a size. **Do not
+reach for a log or rank scale to spread them**: it would make 1 and 12 look comparable
+on the one chart built to say they are not.
+
+**`smoke_app.EXPECTED` moved as TWO matched pairs, in two commits.** Tables 8 to 9 on
+the Executive Summary and 20 to 21 on Analysis when the table landed; charts 11 to 12
+and 12 to 13 when the picture did. It is ONE renderer on two pages, so a lone increment
+would mean the block reached one page only -- for a shared renderer that is a bug, not a
+design. The audit's reconciled counts and its "not rendered" of 3 are unmoved by the
+chart, which is correct: a heatmap draws no `excel-table`, so there is nothing new to
+reconcile.
+
 **The filters name the things the pages name, and nothing else.** `Severity`,
 `Short Term Fix Status` and `RCA Requested` filtered on fields no page shows any more --
 a control that narrows a population by something invisible leaves a reader unable to
