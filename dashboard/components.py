@@ -269,12 +269,21 @@ def chart(df, label_col, value_col="Records", title="", x_title="Records"):
     return fig
 
 
-def heatmap(grid, title=""):
+def heatmap(grid, title="", unit="record"):
     """A grid of magnitudes wants a heatmap, not sixteen coloured bars.
 
     Sixteen sub-types is far past the point where categorical colour stays readable, and
     a single sequential hue also shows the *sparsity* -- People and Product barely
     overlap -- which a ranked bar chart cannot say at all.
+
+    **A sequential ramp is legal HERE and banned on the nominal bars**, which is worth
+    saying because the two look like the same decision. `z` is a quantity and the grid
+    is a matrix, so the ramp encodes the number rather than restating a bar's own
+    length; `text_auto` prints that number in every cell, so nothing rests on colour
+    alone and a reader who cannot separate two steps still has the figure.
+
+    `unit` names what one cell counts, because the hover is read on its own and
+    "12 record(s)" over a grid of confirmed misses is a different claim from 12 misses.
     """
     if grid is None or grid.empty:
         st.info("Chart cannot be rendered because required fields are missing: Sub-type, Root Cause.")
@@ -282,7 +291,7 @@ def heatmap(grid, title=""):
     fig = px.imshow(grid.values, x=list(grid.columns), y=list(grid.index),
                     color_continuous_scale=BLUE_RAMP, aspect="auto", text_auto=True, title=title)
     fig.update_traces(xgap=2, ygap=2,  # the 2px surface gap between fills
-                      hovertemplate="%{y} · %{x}<br>%{z} record(s)<extra></extra>")
+                      hovertemplate="%{y} · %{x}<br>%{z} " + unit + "(s)<extra></extra>")
     fig.update_xaxes(side="top", tickfont=dict(size=13, color="#f3f4f6"), title="")
     fig.update_yaxes(tickfont=dict(size=12, color="#f3f4f6"), title="")
     fig.update_layout(template="plotly_dark", plot_bgcolor="#1b1f26", paper_bgcolor="#1b1f26",

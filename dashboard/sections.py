@@ -23,7 +23,7 @@ import streamlit as st
 from dashboard.styles import CAT_SLATE, ROOT_COLOURS, esc
 from dashboard.taxonomy import ROOT_OWNERSHIP, name_subtypes, plural
 from dashboard.filters import customer_names, filter_note, names_match
-from dashboard.metrics import MISS_BUCKETS, account_failures, bulletin_errors, month_causes, account_headline, count_table, customer_totals, driver_table, event_type_flow, miss_rate_by_event_type, miss_rate_note, miss_by_customer, miss_categories, miss_colours, monthly_breakdown, monthly_note, monthly_table, nature_table, owner_accounts, owner_insight, root_drivers, root_frame, root_recent_note, root_summary, model_split, model_note, subtype_matrix, takeaway, trend_windows, country_flow, country_insight, country_note, country_titles, country_totals
+from dashboard.metrics import MISS_BUCKETS, account_failures, bulletin_errors, month_causes, account_headline, count_table, customer_totals, driver_table, event_type_flow, miss_rate_by_event_type, miss_rate_note, miss_by_customer, miss_categories, miss_colours, monthly_breakdown, monthly_note, monthly_table, nature_table, owner_accounts, owner_insight, root_drivers, root_frame, root_recent_note, root_summary, model_split, model_note, subtype_matrix, takeaway, trend_windows, country_flow, country_insight, country_note, country_titles, country_totals, entry_stage_by_event_type, entry_stage_grid, entry_stage_note
 from dashboard.components import GEO_WINDOWS, add_rule, add_section, chart, country_map, downloads, driver_bar, fault_pills, excel_bar_table, flow_bar, grouped_bar, heatmap, kpis, monthly_stack, page_header, proportion_bar, ranked_bar, rate_bar, stacked_bar, styled_table
 
 
@@ -849,6 +849,45 @@ def render_geography(page, key="geo"):
                         classes={"Country": "nowrap"})
     st.caption(country_note(frame, totals, over))
     downloads(table, f"{key}_countries", fig)
+    # **The same question cut by event type, which no other block answers.** The map
+    # and the bar above say WHERE the stories never arrived from; this says WHAT KIND
+    # of event they were, and splits the one distinction the geography view fuses --
+    # source gap against keyword gap. `miss_rate_by_event_type()` on the Executive
+    # Summary draws `Never reached us` as ONE segment, which is right for its own
+    # question and is exactly the pair Product has to separate before spending: a
+    # vendor network to widen is not an algorithm to teach.
+    #
+    # The picture is a HEATMAP and explicitly not a bar chart, on the owner's ask --
+    # and the ask lands on a block where a bar was the wrong form anyway. This section
+    # already carries two ranked bars (the country flow above, and the event-type and
+    # month charts a reader arrives from), so a third would be the same shape saying a
+    # third thing, which is the pair this page removed once already.
+    #
+    # A SCATTER was the first candidate and the data refuses it: source gap against
+    # keyword gap on two axes is the natural picture of "which of the two do I buy",
+    # and these are small integers. FIVE event types sit on (0, 1) and two more share
+    # (1, 1) -- seven of fourteen would have been one smear, which is the label
+    # collision already recorded against the world map, and jittering them apart
+    # invents precision the counts do not have. On a grid a tie is two cells of one
+    # shade, which is what a tie IS.
+    #
+    # It introduces no new hue: `heatmap()` is the sub-type matrix's own function and
+    # `BLUE_RAMP` is the dashboard's own ramp. The ramp is legal here for the reason
+    # it is banned on the nominal bars -- `z` is a quantity on a matrix rather than a
+    # fade restating a bar's own length -- and every cell prints its number, so
+    # nothing rests on colour alone.
+    entry = entry_stage_by_event_type(focus)
+    if not entry.empty:
+        grid = entry_stage_grid(entry)
+        hm = heatmap(grid, title="Where the story stopped before anyone saw it, "
+                                 "by kind of event", unit="confirmed miss")
+        with st.expander("Show which kinds of event never arrived"):
+            excel_bar_table(entry, "Event type", value_col="Never reached us",
+                            extras=["Source gap", "Keyword gap", "Confirmed misses", "Emails"],
+                            label_head="Event type", value_head="Never reached us",
+                            variant="roomy", classes={"Event type": "nowrap"})
+        st.caption(entry_stage_note(entry, focus))
+        downloads(entry, f"{key}_entry_stage", hm)
 
 
 def render_model_classification(page):

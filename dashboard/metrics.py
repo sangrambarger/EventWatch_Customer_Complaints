@@ -2375,3 +2375,101 @@ def model_note(df, frame):
                     f"carries the failure that stopped delivery, so this column is the only "
                     f"place that second failure is countable")
     return ". ".join(bits) + "."
+
+
+def entry_stage_by_event_type(df):
+    """Which KINDS of event never entered the pipeline, source gap against keyword gap.
+
+    **This is the one cut the dashboard did not have.** `miss_rate_by_event_type()`
+    ranks by rate and splits each type three ways through `_miss_parts()`, where
+    `Never reached us` is source and keyword FUSED into one segment -- which is right
+    for that block, whose question is where a type's misses stopped. It is the wrong
+    shape for the question Product actually buys against: **a source gap is a vendor
+    network to widen and a keyword gap is an algorithm to teach, and the two cost
+    different money.** The miss-bucket chart does split them, and has no event type on
+    it; the heatmap crosses `Sub-type` with `Root Cause`, not with `Event type`. So
+    the pair existed nowhere.
+
+    **Every type with ANY entry-stage miss is a row, not every type with a SOURCE
+    miss**, and that distinction is the whole reason this was computed twice. Ranked by
+    source misses alone, seven types drop out entirely -- `Supply Shortage` at four
+    keyword misses, `Regulatory Change` at three, and five more at one each -- so a
+    reader would have been handed "the event types we fail to capture" with a third of
+    the capture failures missing and nothing on screen saying so. That is the silent
+    `top=N` this repo refuses, arrived at by sorting rather than by truncating.
+
+    `Confirmed misses` rides beside the entry-stage pair on purpose: the gap between
+    them is the misses of that type that we DID capture, which is what says whether
+    source-and-keyword spending touches the category at all. Bankruptcy is 15 of 16 and
+    Cyber Attack is 5 of 15 -- near-identical miss counts, opposite problems.
+    """
+    cols = ["Event type", "Source gap", "Keyword gap", "Never reached us",
+            "Confirmed misses", "Emails"]
+    if df.empty or not {"Event type", "Missed_Flag", "Sub-type"} <= set(df.columns):
+        return pd.DataFrame(columns=cols)
+    kind = df["Event type"].fillna("").astype(str).str.strip()
+    sub = df["Sub-type"].fillna("").astype(str).str.strip()
+    missed = _miss_parts(df)["missed"]
+    source, keyword = ENTRY_STAGE
+    rows = []
+    for value in kind.unique():
+        if not value:
+            continue
+        m = kind == value
+        src = int((m & missed & sub.eq(source)).sum())
+        kw = int((m & missed & sub.eq(keyword)).sum())
+        if not (src or kw):
+            continue
+        rows.append({"Event type": value, "Source gap": src, "Keyword gap": kw,
+                     "Never reached us": src + kw,
+                     "Confirmed misses": int((m & missed).sum()),
+                     "Emails": int(m.sum())})
+    out = pd.DataFrame(rows, columns=cols)
+    if out.empty:
+        return out
+    return (out.sort_values(["Never reached us", "Source gap", "Event type"],
+                            ascending=[False, False, True]).reset_index(drop=True))
+
+
+def entry_stage_note(frame, df):
+    """One computed sentence: the base, the worst type, and which gap it is.
+
+    Every figure is read off the frame on screen. The sentence names the denominator
+    first for the reason `model_note()` does -- a table of 47 under a page headlined
+    104 reads as the whole book unless the base is said out loud.
+    """
+    if frame is None or frame.empty:
+        return ""
+    missed = int(_miss_parts(df)["missed"].sum())
+    entry = int(frame["Never reached us"].sum())
+    src = int(frame["Source gap"].sum())
+    kw = int(frame["Keyword gap"].sum())
+    top = frame.iloc[0]
+    gap = ("a source gap" if int(top["Source gap"]) > int(top["Keyword gap"])
+           else "a keyword gap" if int(top["Keyword gap"]) > int(top["Source gap"])
+           else "an even split of source and keyword")
+    share = f"{entry / missed * 100:.0f}%" if missed else "0%"
+    return (f"**{entry} of {plural(missed, 'confirmed miss', 'confirmed misses')} "
+            f"({share}) never entered the pipeline**, across "
+            f"{plural(len(frame), 'event type')}: {src} + {kw} = {entry}, a source gap "
+            f"where no monitored outlet carried the story and a keyword gap where one "
+            f"did and the matching terms missed it. **{esc(str(top['Event type']))} "
+            f"carries most of it — {int(top['Never reached us'])} of its "
+            f"{int(top['Confirmed misses'])} misses, mostly {gap}.** The two buy "
+            f"different things: a vendor network to widen against an algorithm to teach.")
+
+
+def entry_stage_grid(frame):
+    """`entry_stage_by_event_type()` as a matrix for `heatmap()`: types by the two gaps.
+
+    **A scatter was built first and the data refused it.** Source gap against keyword
+    gap on two axes is the natural picture of "which of the two do I buy" -- and these
+    are small integers, so the points collide: FIVE event types sit on (0, 1) and two
+    more share (1, 1). Seven of fourteen would have been a smear or a lie, and jittering
+    them to look separate is inventing precision the counts do not have. **The grid has
+    no such problem**: a tie is two cells of the same shade, which is what a tie is.
+    """
+    cols = ["Source gap", "Keyword gap"]
+    if frame is None or frame.empty:
+        return pd.DataFrame()
+    return frame.set_index("Event type")[cols]

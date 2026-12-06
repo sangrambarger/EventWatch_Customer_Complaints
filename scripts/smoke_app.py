@@ -61,7 +61,17 @@ EXPECTED: dict[str, tuple[int, int]] = {
     # complaints that section 5 does not cover. It adds NO chart on either page -- the
     # pills are HTML chips, not a plot -- so the chart counts are unchanged, which is
     # itself the check that nothing was quietly redrawn as plotly.
-    "Executive Summary": (11, 8),
+    # Tables 8 -> 9 here and 20 -> 21 on Analysis: "which kinds of event never
+    # arrived", the source-gap against keyword-gap split by event type, added
+    # inside the country section. It is ONE renderer on two pages, so the pair of
+    # increments is the matched check -- a lone one would mean the block landed on
+    # one page only, which for a shared renderer is a bug rather than a design.
+    # Charts 11 -> 12 here and 12 -> 13 on Analysis, in a later commit: the same
+    # block gained its picture, a heatmap of the two gaps by event type. A SECOND
+    # matched pair, and the two pairs together are what say the chart and its table
+    # are one block on two pages. A chart increment with no table increment beside it
+    # would mean a ranked bar had been added to a section that already carries two.
+    "Executive Summary": (12, 9),
     # **This number tracks whether ANY row is `Pending`, and it moved twice in one
     # day.** The sixth table is "Under investigation", which renders only while some
     # row carries `Short Term Fix Status = Pending`; with none left, `records.py` draws
@@ -81,7 +91,7 @@ EXPECTED: dict[str, tuple[int, int]] = {
     # The minimum is their sum, because nothing was dropped in either move -- only the
     # duplicate page heading. If this number ever has to come DOWN, confirm the missing
     # block is a real absence before lowering it.
-    "Analysis": (12, 20),
+    "Analysis": (13, 21),
 }
 
 # Streamlit renders an expander as <details>; collapsed, its contents lay out at zero
