@@ -5072,3 +5072,76 @@ settled would have retired the one question that decides where the fix lands.
 127 complaints = 105 confirmed misses + 22 process issues
 105 misses     =  63 Product + 42 Analyst + 0 Process
 ```
+
+## EAO-81: a code change riding on a data append
+
+**Settled on 07-Dec-2026. The `Event type` is `Geopolitical`, on the owner's call**, and
+the candidate set was the whole question: the tracker's 28 values are only what has come
+up, and the portal is what decides. The precedent that carried it is the **CJNG cartel
+row** -- *"Military Operation Against CJNG Cartel Triggers Multi-State Violence in
+Mexico"* -- organised armed violence across a country, disrupting routes, which is the
+shape of thirteen explosive and drone attacks on toll stations, a police command and an
+army battalion.
+
+**`Protest/Riot` was the tempting wrong answer and the data refuses it.** All six rows
+on it are truckers or farmers blockading roads. An armed attack is not a protest, and
+filing it there would make one category mean two things -- the fault that emptied
+`Event Identification`.
+
+**`Power Outage` would have typed the row by the ONE incident that published.** The
+attack on Colombia's power infrastructure got a WarRoom on 25-Nov-2026 and published on
+the 26th; the other twelve did not. A row is a customer email, this is one email asking
+one question that got one answer, so it takes one type -- and typing it by its single
+published incident would misdescribe the other twelve. **Where a row covers many events,
+the type describes what the customer asked about, not the subset we acted on.**
+
+**It is an Inquiry, and the ticket's own last line is what settles it.** Caterpillar
+asked *"why they were not published and what coverage criteria apply to such events"* --
+a question about the criteria rather than an asserted failure. Nitin Rindhe answered on
+04-Dec in full: EventWatch publishes where an incident presents an actionable supply
+chain risk, and the toll attacks produced infrastructure damage and temporary traffic
+restrictions with no sustained freight disruption in the available reports. `Process` /
+`Process Clarification`, `Missed_Flag` **No**, Severity Low, focus
+`Other Control Automation` -- the HPE SEC shape, and where eight of the fourteen
+`Process Clarification` rows already sit.
+
+**It stays `Pending`, which is the one judgement here rather than a reading.** The rule
+is that `Pending` is about whether an answer has gone back, and nothing establishes that
+it has: Nitin's comment is addressed to Customer Support, the ticket's own description
+says the findings are what *"will help us provide an appropriate explanation to the
+customer"*, and the ticket is still In Progress with no `resolutiondate`. The answer
+exists and is complete; relaying it is what is outstanding, and the row says so. **One
+edit moves it to `Clarification Provided` the moment somebody confirms it went out.**
+
+**Adding `Colombia` is a CODE change, and that is what held the row for three days.**
+`validate.py`'s `country_iso` rule fails outright on a tracker value with no ISO code,
+and `COUNTRY_LATLON` needs an anchor beside it or the country fills on the map with no
+label -- the silent half-failure that pair exists to prevent. Both were added in the
+same commit as the row (`COL`, and `(4.2, -73.5)`, the anchor an atlas puts the name on
+rather than a true centroid). **A staged row that needs a map entry is not an ordinary
+append**, and holding it until the type was settled was right: the alternative was two
+commits where the first one fails the gate.
+
+**Nothing on the dashboard moved, and that is the geography block's scope working.**
+Colombia carries no confirmed miss, so it is not drawn -- *a country with emails and no
+confirmed miss is no longer drawn* -- and the audit's reconciled labels are unmoved at
+103 / 86 / 7 with "not rendered" steady at 3. **A new country is not automatically a new
+label**, so do not read an unmoved audit here as a gate going blind.
+
+**`smoke_app.EXPECTED` for All customer emails does not move either**, because EAO-79
+and EAO-80 already had the tracker at non-zero `Pending` and the "Under investigation"
+table was already drawing. Five rows are `Pending` now.
+
+**The `model_classification` worklist is three rows**: EAO-77, EAO-79 and EAO-81.
+`Process Clarification` is not entry-stage, so EAO-81 is asked what the model called the
+feeds first, and nothing in the ticket says. Nitin's *"following our assessment"* is a
+statement about the reporting team, not about a model, and reading a first call out of it
+is the inference this column was made stored to replace. **Blank, and on the worklist.**
+
+**Baseline on 07-Dec-2026, after EAO-81:**
+
+```
+158 emails     = 127 complaints + 31 inquiries
+127 complaints = 105 confirmed misses + 22 process issues
+105 misses     =  63 Product + 42 Analyst + 0 Process
+```
