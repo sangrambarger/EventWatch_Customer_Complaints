@@ -5159,3 +5159,63 @@ is the inference this column was made stored to replace. **Blank, and on the wor
 127 complaints = 105 confirmed misses + 22 process issues
 105 misses     =  63 Product + 42 Analyst + 0 Process
 ```
+
+## EAO-80: the carrying-outlet question is a PROXY, and this is where it breaks
+
+**Settled on 07-Dec-2026. `Keyword Update` to `Source Coverage`, on the owner's answer:**
+*ChemAnalyst is in the vendor network but this news was not captured or sent to us.*
+
+**That sentence breaks the question it answers.** This file's rule reads *"monitored means
+the article arrived and the matching terms missed it, which is a keyword gap; not
+monitored means it never arrived, which is a source gap"* -- it **defines** monitored as
+arrived. The owner's answer is monitored **and** not arrived, which is a third state the
+dichotomy has no slot for. **Asking whether the outlet is monitored is a proxy for
+whether the article arrived, and the two come apart.**
+
+**Read against the sub-type definitions instead of the proxy it is not close.**
+`Source Coverage` means the story never arrived at all, which is what the owner said.
+`Keyword Update` means it arrived and the terms missed it, which the same sentence
+denies. **Where the heuristic and the definition disagree, the definition governs** --
+the heuristic exists to establish the definition's fact, not to replace it.
+
+**EAO-78 is the precedent and it was four days old.** Its newly onboarded vendor had
+captured the news *within its own monitoring network* and *"the corresponding feeds were
+not received by the EventWatch system"*, and that row is a source miss. **Being inside
+the monitoring network is necessary, not sufficient** -- it says the outlet is watched,
+never that a given article's feed arrived.
+
+**The question to ask from now on is whether the ARTICLE arrived, not whether the outlet
+is watched.** The outlet question is still the cheap first move, because its "not
+monitored" answer settles a source gap outright; what it cannot do is settle a keyword
+gap, which needs the article's own arrival confirmed. The three exceptions this file
+already records were all caught by asking the outlet question, so it keeps its place --
+with its limit now named.
+
+`Root Cause` stays Product, `Missed_Flag` stays Yes and `Standard Automation Focus` stays
+`Dynamic Source Discovery`, which is where the other feed-not-ingested source misses
+already sit. `Automation Opportunity` follows the cause to **feed-receipt verification
+for in-network chemical and petrochemical trade publications**, per the Bombardier rule.
+`Model Classification` stays blank and is correct by construction either way, since both
+buckets are entry-stage -- **which is why this move could not have been forced by the
+model worklist**.
+
+**No headline figure moved and that is the point of recording it.** The change is inside
+Product: source misses 24 to 25, keyword 22 to 21, and the entry-stage dumbbell shifts
+Supply Shortage from 4 keyword / 0 source to 3 / 1. 158 / 127 / 105 and 63 / 42 / 0 are
+all unchanged, and the audit's labels are unmoved at 103 / 86 / 7 with "not rendered"
+steady at 3.
+
+**The staging default is now five right and four wrong**, all four exceptions source
+gaps. EAO-80 was flagged here on the day it was staged as the default being used outside
+its documented scope -- bankruptcy, insolvency and utility misses -- on a chemical-plant
+maintenance event carried by a niche trade publication. **That flag was the right
+instinct and it still did not change the filing**, because naming a guess as a guess is
+not the same as establishing the answer. Only the owner's sentence did that.
+
+**Baseline on 07-Dec-2026, after EAO-80:**
+
+```
+158 emails     = 127 complaints + 31 inquiries
+127 complaints = 105 confirmed misses + 22 process issues
+105 misses     =  63 Product + 42 Analyst + 0 Process
+```
