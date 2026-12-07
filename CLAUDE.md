@@ -5105,13 +5105,27 @@ restrictions with no sustained freight disruption in the available reports. `Pro
 `Other Control Automation` -- the HPE SEC shape, and where eight of the fourteen
 `Process Clarification` rows already sit.
 
-**It stays `Pending`, which is the one judgement here rather than a reading.** The rule
-is that `Pending` is about whether an answer has gone back, and nothing establishes that
-it has: Nitin's comment is addressed to Customer Support, the ticket's own description
-says the findings are what *"will help us provide an appropriate explanation to the
-customer"*, and the ticket is still In Progress with no `resolutiondate`. The answer
-exists and is complete; relaying it is what is outstanding, and the row says so. **One
-edit moves it to `Clarification Provided` the moment somebody confirms it went out.**
+**It went in `Pending` and moved to `Clarification Provided` the same day, which is the
+rule working rather than a correction.** `Pending` is about whether an answer has gone
+back, and nothing on the ticket established that it had: Nitin's comment is addressed to
+Customer Support, the ticket's own description says the findings are what *"will help us
+provide an appropriate explanation to the customer"*, and it is still In Progress with no
+`resolutiondate`. **A Jira comment is written TO somebody, and who that is decides this
+field** -- an explanation handed to CS is not an explanation delivered to the customer,
+and the ticket cannot tell you which happened. The owner confirmed it had been shared,
+so the status moved.
+
+**The sentence on the row moved WITH the field, and that is the EAO-13 rule rather than
+tidying.** `Comments` carried "nothing confirms the explanation has gone back to
+Caterpillar, which is the one thing outstanding and why the status is Pending" -- true
+when it was written and false the moment the status moved, which is exactly what
+`stale_status` exists to catch and what the record card shows a reader side by side.
+**A field and the paragraph under it are one edit, never two.** `Resolution Date` stays
+blank: the ticket is open and carries no date, and a guessed one is worse than none.
+
+**Four rows are `Pending` now and the sixth table still draws**, so
+`smoke_app.EXPECTED` for All customer emails does not move. It is the count crossing zero
+that moves that number, not any particular row leaving.
 
 **Adding `Colombia` is a CODE change, and that is what held the row for three days.**
 `validate.py`'s `country_iso` rule fails outright on a tracker value with no ISO code,
