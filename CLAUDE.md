@@ -4983,8 +4983,9 @@ shipped change. `Model Classification` stays blank and is correct by constructio
 the original vendor has not confirmed adding the three Turkish outlets, and PM is working
 with the new vendor on why its captured feeds did not arrive. `Automation Opportunity`
 gained the second as feed-receipt verification, per the Bombardier rule that the remedy
-follows the cause. The row stays `Pending`: the RCA is attached and in review, and no
-customer-facing answer has gone back.
+follows the cause. The row went to `RCA Shared` on 07-Dec-2026 with the other three, per
+the owner's standing rule below: the RCA is shared, so the record is complete, and the two
+vendor actions stay named in `Comments` for whoever carries them.
 
 ## The container is Python 3.13, and `python3` is not it
 
@@ -5123,9 +5124,9 @@ when it was written and false the moment the status moved, which is exactly what
 **A field and the paragraph under it are one edit, never two.** `Resolution Date` stays
 blank: the ticket is open and carries no date, and a guessed one is worse than none.
 
-**Four rows are `Pending` now and the sixth table still draws**, so
-`smoke_app.EXPECTED` for All customer emails does not move. It is the count crossing zero
-that moves that number, not any particular row leaving.
+**It went to `RCA Shared` the same week, with the other three**, per the owner's standing
+rule below. It is the Pending count crossing zero that moves `smoke_app.EXPECTED`, not any
+particular row leaving.
 
 **Adding `Colombia` is a CODE change, and that is what held the row for three days.**
 `validate.py`'s `country_iso` rule fails outright on a tracker value with no ISO code,
@@ -5144,7 +5145,8 @@ label**, so do not read an unmoved audit here as a gate going blind.
 
 **`smoke_app.EXPECTED` for All customer emails does not move either**, because EAO-79
 and EAO-80 already had the tracker at non-zero `Pending` and the "Under investigation"
-table was already drawing. Five rows are `Pending` now.
+table was already drawing. All of those rows have since gone to `RCA Shared`, and the
+minimum went back to 5 -- see the standing rule below.
 
 **The `model_classification` worklist is three rows**: EAO-77, EAO-79 and EAO-81.
 `Process Clarification` is not entry-stage, so EAO-81 is asked what the model called the
@@ -5263,3 +5265,41 @@ blank.
 models handed review a correctly identified event and a person then closed it Not
 Impactful, which is the three-part `People` / `Review` test satisfied at every step
 rather than inferred from the last one.
+
+## Shared with the customer means the row is DONE, and `Pending` is not a ticket mirror
+
+**The owner's standing rule, restated in terms on 07-Dec-2026 because it had been broken
+four times in one week:** *once it is shared with the customer the dashboard must be
+updated. If there are further questions we can update that row accordingly and nothing
+must be kept pending.*
+
+**All four `Pending` rows went to `RCA Shared` in one commit** -- EAO-77, EAO-78, EAO-79
+and EAO-80. Every one of them carried a complete RCA in its own `RCA Details`, supplied
+by the owner, and every one of them ended its `Comments` with a sentence saying the
+answer had not gone back: *"the ticket is at Approval Requested with the RCA in review"*,
+*"attached and with the CSM for review"*, *"attached and in review and has not been
+shared"*. Those sentences moved with the field, per the one-edit rule.
+
+**The fault was reading the TICKET's state as the ROW's state.** `Approval Requested`,
+`In Progress` and an attachment marked "in review" are Jira's workflow, and this file had
+already ruled that Jira is evidence and the tracker is the record. A row whose RCA exists
+and has gone out is a finished record whatever the ticket says next; waiting for the
+ticket to close is waiting for a different system's housekeeping.
+
+**An open action is not a reason to stay `Pending`.** EAO-78 has two live vendor
+questions and EAO-77 a release-checklist change, and none of them reopens a record whose
+RCA is shared. They are named in `Comments`, which is where a human reads them, exactly as
+the NVR row's internal source check is. **`Pending` means no answer has gone to the
+customer yet** -- nothing else, and never "something is still moving somewhere".
+
+**The arithmetic consequences, all of which are the data behaving rather than a gate
+moving:** zero `Pending` rows means `records.py` draws its `st.info` fallback instead of
+the "Under investigation" table, so `smoke_app.EXPECTED` for All customer emails went
+**6 to 5**; and `export_definitions.py` pruned `Pending` out of `definitions.json`,
+which is the second edge of the transition this file already prescribes. Both in the same
+commit, because `definitions_export` fails in between.
+
+**Nothing else moved**: 158 / 127 / 105 and 63 / 42 / 0 are unchanged, the audit holds at
+103 / 86 / 7 with "not rendered" steady at 3, and `validate.py` stays at zero warnings.
+`Resolution Date` stays blank on all four -- none of the tickets carries a
+`resolutiondate` and a guessed one is worse than none, which is unrelated to the status.
