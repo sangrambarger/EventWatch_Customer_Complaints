@@ -4920,6 +4920,44 @@ needed its own assessment, this is one email asking one question that got one an
 104 misses     =  63 Product + 41 Analyst + 0 Process
 ```
 
+**EAO-77 is the worked example of an RCA ruling OUT both capture buckets at once**, and
+the owner settled it on 07-Dec-2026. It was staged `Product` / `Keyword Update` under the
+usual default, with the carrying-outlet question named as open. The RCA answers something
+else entirely: *"The EventWatch feed harvesting algorithms successfully captured the
+relevant news articles. However, the event was not published within the expected
+reporting timeframe."* A technical issue in a recent release raised the volume of feeds
+entering the reporting workflow, and the backlog delayed publication.
+
+**Captured rules out BOTH entry-stage buckets, not just the staged one** -- `Source
+Coverage` and `Keyword Update` each mean the articles never arrived. So the usual
+carrying-outlet question had no answer to give, the way it had none on EAO-57. **Ask
+whether the story was captured before asking which capture bucket applies.**
+
+**It is `Platform Bug`, not `Alerting Gap`, and the owner's own words are what decided
+it**: *"one of the service went down because of which the flow increased and the analyst
+had no bandwidth to process the event. So, this is a product issue."* `Alerting Gap`
+means captured and **never reached the analyst queue**; here the item DID reach the
+queue and a person had no capacity to work it. That is the EAO-73 shape -- a confirmed
+platform defect that delayed delivery -- so the row carries the defect.
+
+**My own recommendation was `Alerting Gap` and it was wrong**, on a reading of the RCA's
+phrase "events awaiting review and publication" as a surfacing failure. The owner's
+sentence says the opposite in plain words. **A sub-type whose one-line meaning would be
+false on the row is the wrong sub-type**, however well the category name fits.
+
+`Improvement VS Bug` moves to **Bug** on the 27-Oct test: the RCA names the defect and
+what was changed -- a release issue, resolved by Engineering, with release-checklist
+validation added. `Reason` moves to `Delayed Event`, which folds to `Reported late`,
+because the bulletin went out late rather than not at all; `Missed_Flag` stays **Yes**
+under the delivery test. Focus follows the cause to `Notification Visibility Monitoring`.
+
+**Moving a row off an entry-stage sub-type makes it owe a model call**, and that is the
+rule working rather than a new gap. `model_classification` named one row before this and
+names two after: `Platform Bug` is not entry-stage, so EAO-77 is now asked what the model
+decided first, and its RCA does not say. The blank is honest and the warning is a
+worklist entry. **Expect that warning to move every time a row leaves `Source Coverage`
+or `Keyword Update`.**
+
 ## The container is Python 3.13, and `python3` is not it
 
 **A rebuild on 06-Dec-2026 left `python3` resolving to 3.11.18 while every dependency
