@@ -5231,3 +5231,35 @@ and causes go onto the tracker and nowhere else.
 record.** A row may quote a ticket, a comment or an RCA; nothing here posts back to the
 ticket, resolves it, transitions it or comments on it. If a Jira field is wrong, that is
 a person's edit to make.
+
+## The model worklist is empty, and that is a STATE rather than a milestone
+
+**The owner answered EAO-77, EAO-79 and EAO-81 on 07-Dec-2026: all three were
+correctly identified as events.** `Model Classification` is `Event` on all three, and
+`validate.py` now reports **zero warnings** -- the first clean run since the column was
+added on 11-Nov.
+
+**Every non-entry-stage miss in the book now carries a call.** The model block reads
+**59 recorded (6 wrong, 53 right) + 46 entry-stage = 105**, and `model_note()` drops its
+third clause because the captured-but-unrecorded population is **zero** -- the behaviour
+this file already prescribes, since *a sentence naming an empty population is a figure a
+reader goes looking for*.
+
+**Do not read the empty worklist as the question being closed.** It will reopen the next
+time a row leaves `Source Coverage` or `Keyword Update`, which is the rule working: an
+entry-stage blank is correct by construction, and a row that moves off one starts owing a
+call the same day. EAO-77 is the worked example -- it was staged `Keyword Update`, moved
+to `Platform Bug` on the RCA, and was on the worklist within the hour.
+
+**Two of the three carried a sentence explaining their own blank, and both were rewritten
+in the same edit as the field.** EAO-77's read *"the RCA does not state it"* and EAO-79's
+*"the RCA states who made the Not Impactful call and not what the models classified the
+feeds as first"* -- both true when written and false the moment the owner answered, which
+is `stale_status` in its other costume. **A field and the paragraph under it are one
+edit**, and EAO-81 needed no prose change because it never claimed anything about the
+blank.
+
+**EAO-79's answer strengthens its filing rather than merely completing a column.** The
+models handed review a correctly identified event and a person then closed it Not
+Impactful, which is the three-part `People` / `Review` test satisfied at every step
+rather than inferred from the last one.
