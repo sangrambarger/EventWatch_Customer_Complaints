@@ -691,7 +691,8 @@ GLOBAL = "Global"
 # turns that silent drop into a blocked commit.
 COUNTRY_ISO = {
     "Austria": "AUT", "Bosnia and Herzegovina": "BIH", "Canada": "CAN", "China": "CHN",
-    "Croatia": "HRV", "Czech Republic": "CZE", "France": "FRA", "Germany": "DEU",
+    "Colombia": "COL", "Croatia": "HRV", "Czech Republic": "CZE",
+    "France": "FRA", "Germany": "DEU",
     "India": "IND", "Iran": "IRN", "Italy": "ITA", "Japan": "JPN", "Laos": "LAO",
     "Mexico": "MEX",
     "Morocco": "MAR", "Romania": "ROU", "Serbia": "SRB", "South Africa": "ZAF",
@@ -747,7 +748,8 @@ def country_names(series):
 # silent half-failure as a country with neither.
 COUNTRY_LATLON = {
     "Austria": (47.5, 14.5), "Bosnia and Herzegovina": (43.5, 17.6),
-    "Canada": (56.5, -100.0), "China": (34.5, 103.0), "Croatia": (45.3, 16.0),
+    "Canada": (56.5, -100.0), "China": (34.5, 103.0), "Colombia": (4.2, -73.5),
+    "Croatia": (45.3, 16.0),
     "Czech Republic": (49.8, 15.5), "France": (46.6, 2.5), "Germany": (51.2, 10.4),
     "India": (22.5, 79.0), "Iran": (32.0, 53.0), "Italy": (42.8, 12.6),
     "Japan": (36.5, 138.5),
