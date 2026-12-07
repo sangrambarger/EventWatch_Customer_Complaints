@@ -5219,3 +5219,15 @@ not the same as establishing the answer. Only the owner's sentence did that.
 127 complaints = 105 confirmed misses + 22 process issues
 105 misses     =  63 Product + 42 Analyst + 0 Process
 ```
+
+## Jira is READ-ONLY from here
+
+**The owner's instruction of 07-Dec-2026: update the dashboard, not Jira.** The
+connector can write -- `editJiraIssue` and `addCommentToJiraIssue` are both available to
+a session that has it -- and it is not to be used. Settled classifications, status moves
+and causes go onto the tracker and nowhere else.
+
+**So the flow is one-way: Jira and the owner are the evidence, the tracker is the
+record.** A row may quote a ticket, a comment or an RCA; nothing here posts back to the
+ticket, resolves it, transitions it or comments on it. If a Jira field is wrong, that is
+a person's edit to make.
