@@ -5005,3 +5005,70 @@ is not there after a rebuild, so `smoke_app.py` exits with "playwright is not in
 -- which is a gate reporting its own absence rather than a page fault.
 `python3.13 -m pip install playwright` fixes it, and **`playwright install` must not be
 run**: it fetches a second browser that the pinned `CHROMIUM` path will not find.
+
+## EAO-79: an RCA that reverses a staged INQUIRY into a miss
+
+**The owner supplied both RCAs on 07-Dec-2026 and only one of them confirmed its row.**
+EAO-78 and EAO-80 are documents that agreed with the filing; **EAO-79's moves four of
+the five fields the daily re-check is told to hold** -- `Root Cause`, `Sub-type`,
+`Issue Type` and `Missed_Flag` -- and is the clearest statement in the book of why a
+staged inquiry cannot be trusted until somebody reads the investigation.
+
+Western Digital asked on 05-Dec whether any reports or alerts exist for cargo warehouse
+congestion at the Bangkok Flight Services facility at Suvarnabhumi Airport. It was staged
+`Process` / `Process Clarification`, **Inquiry**, `Missed_Flag` **No**, on the reading
+that the customer asked what exists rather than asserting a failure. The RCA says: *"The
+EventWatch feed harvesting algorithms successfully captured relevant news articles ...
+However, during human-in-the-loop review, the event was incorrectly classified as Not
+Impactful and was not proactively reported. Following the customer inquiry, the event was
+reassessed, and a WarRoom was created."*
+
+That is this file's three-part `People` / `Review` test satisfied in one sentence --
+**ingested, reached review, a human closed it Not Impactful** -- and the discharge test
+settled the rest: **what went back was a WarRoom, not an explanation**, so it is a
+Complaint; nothing reached Western Digital until they wrote in, so under the delivery test
+it is a miss. Owed-ness needed no separate ruling, because the RCA calls the Not Impactful
+call *incorrect* -- we concluded ourselves that it was reportable.
+
+**EAO-47 is the precedent and it is the same customer.** Western Digital said no Nidec
+event existed, the investigation found it captured and closed by an analyst, and that row
+was corrected to Complaint / `People` / `Review` / Yes on exactly this reasoning.
+**A Western Digital coverage question has now twice turned out to be an analyst miss.**
+
+**The staging error worth keeping: "no alert and no WarRoom in the backend" is not
+evidence that nothing was captured.** Customer Support's check is of the *publication*
+side, and capture, classification, review and publication are four stages. An empty
+backend is consistent with a source gap, a keyword gap, a model defect and an analyst
+miss alike -- it rules out none of them, and reading it as "there may have been no
+reportable event" is the symptom-for-cause fault this file records against `Mapping` and
+`Event Identification`. **An empty backend tells you the outcome and nothing about the
+stage.**
+
+`Severity` went `Low` to `Medium`, matching the 26 other `People` / `Review` misses, and
+the focus to `WarRoom & Decision Validation`, where 28 of the 31 sit. **`Model
+Classification` stays blank** -- the RCA states who made the Not Impactful call and never
+says what the models classified the feeds as first, so writing `Event` would be the
+inference the column was made stored to replace. The row keeps its place on the
+`model_classification` worklist.
+
+**EAO-80's RCA CONFIRMS entry-stage and still does not settle the bucket.** It says the
+articles *"were not captured by the EventWatch feed harvesting algorithms"* and were
+*"unavailable for subsequent AI classification and human-in-the-loop review"*, which puts
+`Missed_Flag` Yes and the blank `Model Classification` beyond argument. But the cause it
+names is **"a feed capture gap"**, and that phrase is generic across both capture
+buckets. Compare the two halves of EAO-25: Laredo's *"a keyword gap in the feed harvesting
+algorithm"* against FXI's *"the sources were not in the vendor's monitoring network"*.
+EAO-80 carries neither clause, so `Keyword Update` **stands as the staged reading rather
+than an established one**, and the row says so -- whether ChemAnalyst sits in the vendor
+network is still the open question, exactly as it was before the document arrived.
+
+**An RCA confirming the stage is not an RCA settling the sub-type**, and recording it as
+settled would have retired the one question that decides where the fix lands.
+
+**Baseline on 07-Dec-2026:**
+
+```
+157 emails     = 127 complaints + 30 inquiries
+127 complaints = 105 confirmed misses + 22 process issues
+105 misses     =  63 Product + 42 Analyst + 0 Process
+```
