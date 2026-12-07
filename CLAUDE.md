@@ -4958,6 +4958,34 @@ decided first, and its RCA does not say. The blank is honest and the warning is 
 worklist entry. **Expect that warning to move every time a row leaves `Source Coverage`
 or `Keyword Update`.**
 
+**EAO-78's RCA CONFIRMS a filing rather than overturning one, and that is worth as much
+as a reversal.** The row was appended `Product` / `Source Coverage` on engineering's
+one-line answer, and the second-vendor comment of 03-Dec then reopened it here: a vendor
+claiming to have captured the news reads as ingestion rather than coverage, so the row
+carried the capture question as open again. **The RCA closes it from both directions
+instead**: *"the relevant news articles were not captured by the EventWatch feed
+harvesting algorithms"*, and the newly onboarded vendor's own feeds *"were not received
+by the EventWatch system"*.
+
+**"Feeds not received" IS the `Source Coverage` evidence standard, not an argument
+against it** -- the Bombardier / STELIA thread reads *"the feed associated with that URL
+has not been received by our application"* and that row is a source miss. Nothing
+arrived by either route, which is what the sub-type means. **Do not read "another vendor
+had it" as ingestion when the same sentence says their feeds did not reach us.**
+
+Nothing moved: `Sub-type`, `Root Cause`, `Missed_Flag`, `Issue Type`, focus and
+`Improvement VS Bug` are all unchanged. The last one stays `Improvement` on the 27-Oct
+test -- PM is still investigating the discrepancy, so there is no named defect and no
+shipped change. `Model Classification` stays blank and is correct by construction, since
+`Source Coverage` is entry-stage.
+
+**Two open actions are named on the row and neither is a threat to the classification**:
+the original vendor has not confirmed adding the three Turkish outlets, and PM is working
+with the new vendor on why its captured feeds did not arrive. `Automation Opportunity`
+gained the second as feed-receipt verification, per the Bombardier rule that the remedy
+follows the cause. The row stays `Pending`: the RCA is attached and in review, and no
+customer-facing answer has gone back.
+
 ## The container is Python 3.13, and `python3` is not it
 
 **A rebuild on 06-Dec-2026 left `python3` resolving to 3.11.18 while every dependency
