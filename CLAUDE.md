@@ -5444,13 +5444,24 @@ the other no-fault threshold clarifications, and the focus follows the remedy to
 `Other Control Automation`, since what the response actually proposes is publishing the
 transportation-disruption threshold in customer-facing guidance.
 
-**`Model Classification` stays BLANK, and the difference from EAO-22 is one clause.**
-EAO-22's RCA says *"the AI classification models evaluated it ... and classified it Not
-Impactful"*, and the owner recorded `Non-Event` on the strength of it. Ford's response
-says only *"the feeds were classified as Not Impactful"* -- passive, no actor. Reading the
-models into that is exactly the inference this column was made stored to replace, so the
-blank stands and `validate.py` names the row as a worklist entry. `Deliberate Rule` is not
-entry-stage, so the question is live.
+**`Model Classification` is `Event`, and the blank lasted about seven hours.** The
+response says only *"the feeds were classified as Not Impactful"* -- passive, no actor --
+so the row went in blank and `validate.py` carried it as a worklist entry, which is what
+that rule is for. The owner answered it the same day: *the event classification is
+correct, they did check with the model.* **Asking is what closed it; inferring the actor
+from that passive clause would have written a fact nobody had established**, which is the
+inference this column was made stored to replace.
+
+**`Event` and Not Impactful sit on one row without contradicting each other, because they
+answer different questions.** `Model Classification` records the event-or-non-event call;
+Not Impactful is the downstream impact judgement. A highway closure IS an event, so the
+model was right to say so, and the published threshold is what ruled it out afterwards.
+
+**EAO-22 carries `Non-Event` on the same shape and that is NOT an inconsistency.** Its
+RCA says the AI models themselves classified it Not Impactful; here the model said Event
+and a person applied the threshold. Two rows, one sub-type, two different model
+behaviours -- which is exactly the half of the story `Root Cause` cannot hold and this
+column exists to count.
 
 **`smoke_app.EXPECTED` for All customer emails went 5 to 6 and back to 5 within the hour,
 and `Pending` entered and left `definitions.json` with it.** The row was `Pending` while
