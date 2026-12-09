@@ -5397,29 +5397,73 @@ vocabulary. **The tracker only ever shows the values that have come up; the defi
 what the value means.** Read it before concluding a type does not fit, and before
 reporting a taxonomy gap to anyone writing an RCA.
 
-**The row is `People` / `Review`, Complaint, `Missed_Flag` Yes, on the owner's ruling of
-09-Dec-2026.** A notification was owed because eastbound I-94 through Parma and Jackson
-carries inbound automotive freight to the Jackson, Ann Arbor and Metro Detroit sites --
-the EAO-54 owed test, which turns on the customer's exposure to the subject rather than
-on whether an impact was confirmed. No supplier shutdown and no confirmed Ford production
-impact were reported, and neither removes the obligation.
+**The row is an INQUIRY and NOT a miss, and the first filing was wrong on four fields.**
+It went in on 09-Dec-2026 as `People` / `Review`, Complaint, `Missed_Flag` Yes, on the
+owner's ruling that a notification was owed because eastbound I-94 through Parma and
+Jackson carries inbound automotive freight to the Jackson, Ann Arbor and Metro Detroit
+sites. The response EventWatch then submitted to Ford settles it the other way, and the
+owner applied it the same day: **the feeds WERE captured**, they were assessed against the
+published risk-based threshold, and the Not Impactful call was **correct**.
 
-**`Model Classification` is blank and the warning is correct.** `Review` is not
-entry-stage, so the row owes a call, and nothing on the ticket says what the models
-decided first. That is the empty worklist reopening exactly as this file predicted it
-would: *it will reopen the next time a row leaves `Source Coverage` or `Keyword Update`*
--- or, as here, the next time a non-entry-stage row is appended.
+Four grounds, all of them in the response: the closure was localized to a section of
+eastbound I-94 rather than the regional network, authorities established designated
+detours via Michigan Avenue and northbound M-60, publicly available information showed no
+significant cargo backlogs or freight service suspensions, and no manufacturing,
+warehouse, distribution or supplier operational impact was identified. A review through
+09-Dec-2026 confirms it: the disruption stays geographically confined and westbound I-94
+remains open.
 
-**`smoke_app.EXPECTED` for All customer emails went 5 to 6 and `Pending` returned to
-`definitions.json`**, both in the same commit. The row is `Pending` on the rule above:
-the ticket is Open with no RCA and no approval, so nothing visible has gone back.
+**So it is `Process` / `Deliberate Rule` -- "the published rule applied, and the customer
+queried the rule" -- and `Missed_Flag` is No.** `People` / `Review` says a person looked
+carelessly and waved it through; here a person looked, applied the criteria, and got it
+right. **A sub-type whose one-line meaning would be false on the row is the wrong
+sub-type**, which is the EAO-77 lesson arriving from the other direction.
+
+**EAO-22 is the template and it is almost the same document.** Eaton's Romania ANCPI
+cyberattack: *"the EventWatch feed harvesting algorithms did capture reports ... evaluated
+it against the current EventWatch reporting criteria and classified it Not Impactful ...
+no reports of production delays or distribution disruption ... A written explanation was
+provided; no RCA was issued or owed."* Captured, assessed, correctly judged out, customer
+queried the rule.
+
+**EAO-81 was the tempting second precedent and it is the weaker one.** Its answer is the
+same shape -- below the actionable-supply-chain-risk threshold -- but its RCA never says
+the feeds were captured, and the question was about the criteria for a CLASS of incident
+rather than about one captured event correctly judged out. `Process Clarification` is the
+broader bucket; `Deliberate Rule` is the one that names what happened.
+
+**`Reason` moved with `Issue Type`, which is the trap this file already records.**
+`Missed Event` folds to `Event missed`, so leaving it would have put a non-miss into the
+category that means the customer never received the event. It is
+`Coverage Verification Request` now, which folds to `Question about coverage` -- the
+category this file says holds inquiries only.
+
+**The title moved too**, off "No EventWatch Alert", which the record's own evidence now
+contradicts -- the EAO-73 precedent. `Severity` went Medium to Low, matching EAO-81 and
+the other no-fault threshold clarifications, and the focus follows the remedy to
+`Other Control Automation`, since what the response actually proposes is publishing the
+transportation-disruption threshold in customer-facing guidance.
+
+**`Model Classification` stays BLANK, and the difference from EAO-22 is one clause.**
+EAO-22's RCA says *"the AI classification models evaluated it ... and classified it Not
+Impactful"*, and the owner recorded `Non-Event` on the strength of it. Ford's response
+says only *"the feeds were classified as Not Impactful"* -- passive, no actor. Reading the
+models into that is exactly the inference this column was made stored to replace, so the
+blank stands and `validate.py` names the row as a worklist entry. `Deliberate Rule` is not
+entry-stage, so the question is live.
+
+**`smoke_app.EXPECTED` for All customer emails went 5 to 6 and back to 5 within the hour,
+and `Pending` entered and left `definitions.json` with it.** The row was `Pending` while
+the ticket was Open with no RCA and no approval; `Clarification Provided` closed it the
+moment the response went back. Both edges of that transition got their export run, which
+is what this file requires, and neither move is a gate being nudged.
 
 **Baseline on 09-Dec-2026, after EAO-83:**
 
 ```
-160 emails     = 129 complaints + 31 inquiries
-129 complaints = 107 confirmed misses + 22 process issues
-107 misses     =  63 Product + 44 Analyst + 0 Process
+160 emails     = 128 complaints + 32 inquiries
+128 complaints = 106 confirmed misses + 22 process issues
+106 misses     =  63 Product + 43 Analyst + 0 Process
 ```
 
 ## The Jira check runs every four hours, not daily
