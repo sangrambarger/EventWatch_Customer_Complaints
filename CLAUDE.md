@@ -5303,3 +5303,68 @@ commit, because `definitions_export` fails in between.
 103 / 86 / 7 with "not rendered" steady at 3, and `validate.py` stays at zero warnings.
 `Resolution Date` stays blank on all four -- none of the tickets carries a
 `resolutiondate` and a guessed one is worse than none, which is unrelated to the status.
+
+## Approval is the last step we can see, so it is the step the status follows
+
+**The owner's ruling of 09-Dec-2026:** *Aashray's confirmation is everything. Tech support
+shares it with the customer and we don't have access to tech support and customer emails
+or chats.*
+
+**This replaces the conclusion drawn on EAO-81, not the observation behind it.** That row
+recorded that a Jira comment is written TO somebody, and who that is decides whether an
+answer has gone back -- which is true, and which led here to holding a row `Pending` until
+the owner confirmed delivery by hand. The ruling closes that loop a different way:
+**Technical Support does the sending and the tracker has no view of it**, so waiting for
+delivery evidence means waiting for something that can never arrive. The last visible step
+is the approval, and that is what the record follows.
+
+**So: an RCA attached and approved on the ticket is `RCA Shared`.** Not `Pending`, not
+"approved but unsent". The approver's `Go ahead` completes the record the same way the
+owner's own confirmation did before, and it needs no second question.
+
+**What this does NOT change.** `Pending` still means no answer has gone back *as far as
+anything visible shows* -- a ticket with no RCA, no approval and no explanation is still
+`Pending`. And `Resolution Date` is untouched by any of it: it comes from the ticket's own
+`resolutiondate` or stays blank, and EAO-82 has none.
+
+**EAO-82 is the worked example and it never carried `Pending` at all.** Ford reported a
+fatal fall of a contractor at the Cleveland-Cliffs Middletown Works on 08-Dec-2026; Nitin
+Rindhe attached the RCA the same day and Aashray Thakkar approved it two hours later. The
+row was proposed `Pending` on the EAO-81 reading and went in as `RCA Shared` on this one.
+
+**It also went in with no `Staged from Jira` preamble, which is the other half of the
+same point.** That preamble marks a row no human has reviewed. The owner had already
+checked the backend, settled the cause, chosen the `Event type` and answered the model
+call before the row existed. **A marker saying "nobody has looked at this" on a row the
+owner settled first is the stale-preamble fault arriving one step earlier** -- do not
+write it onto a row that was reviewed before it was appended.
+
+**The classification came from a backend check, not from the RCA**, which is a `.docx` and
+unreadable from here. The owner's three findings settle the three-part `People` / `Review`
+test on their own: the articles reached the analyst portal, an analyst marked the event
+Not Impactful, and the automated models had classified the feed `Event` first. So
+`Model Classification` is `Event` and the model call was correct -- the review decision
+was the first failure, which is what the filing rests on.
+
+**`Factory Disruption` needed no new taxonomy work, and EAO-1 is why.** Eaton's Burnstein
+von Seelen row is the same shape in every field: `Factory Disruption` / `People` /
+`Review`, `Missed_Flag` Yes, Complaint, Medium, `WarRoom & Decision Validation`,
+`Improvement`, `Model Classification` `Event`, `Reason` `Missed Event`. **A workplace
+fatality had no precedent in the book** -- one row in 159 mentions a death, and it is the
+Schaeffler CO2 leak, filed under `Chemical Spill` by its cause. The portal decides, never
+the tracker, so the `Event type` was put to the owner rather than guessed.
+
+**`smoke_app.EXPECTED` did not move, and the reason is the ruling itself.** The row was
+predicted to take the `Pending` count from zero to one, returning the "Under investigation"
+table and taking All customer emails 5 back to 6, with `Pending` returning to
+`definitions.json`. `RCA Shared` means none of that happened. **A prediction made under
+the old rule is not evidence of what the new rule does** -- re-check the Pending count
+after a status ruling rather than carrying the arithmetic across.
+
+**Baseline on 09-Dec-2026:**
+
+```
+159 emails     = 128 complaints + 31 inquiries
+128 complaints = 106 confirmed misses + 22 process issues
+106 misses     =  63 Product + 43 Analyst + 0 Process
+```
