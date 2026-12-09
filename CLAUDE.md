@@ -5368,3 +5368,81 @@ after a status ruling rather than carrying the arithmetic across.
 128 complaints = 106 confirmed misses + 22 process issues
 106 misses     =  63 Product + 43 Analyst + 0 Process
 ```
+
+## A type's ROWS are not its scope; its DEFINITION is
+
+**EAO-83 is the first row where a cause hypothesis rested on a taxonomy claim that was
+simply false, and checking the Definitions sheet is what caught it.** Ford reported on
+08-Dec-2026 that no alert was generated for the eastbound I-94 closure at Parma,
+Michigan, after a high-load semitruck struck the Sandstone Road overpass. The ticket's
+own internal analysis names the cause: *"Our event classification also lacks a dedicated
+type for highway closures and bridge strikes caused by accidents, which likely kept this
+event from being escalated."*
+
+**`Transport Disruption` is defined on the sheet as "Disruption to roads, bridges,
+ports, rail, air, or logistics routes."** Roads and bridges, named first. The category
+exists and has existed all along.
+
+**What made it look absent is that all three rows carrying it were the FAA ground stop**
+-- an air-traffic event -- so the value reads as an aviation type at a glance. It is not.
+`Port Disruption`'s own definition says so from the other side: *"Distinct from Transport
+Disruption, which covers a route, crossing or carrier rather than a port and its
+hinterland."*
+
+**This is the `Utility Disruption` fault running in reverse.** There, no existing value
+looked like an exact fit, so a new one was invented and `Power Outage` was narrowed to
+make room. Here, an existing value was read off the rows that happen to sit on it and
+declared missing. Both mistakes come from treating the tracker's current contents as the
+vocabulary. **The tracker only ever shows the values that have come up; the definition is
+what the value means.** Read it before concluding a type does not fit, and before
+reporting a taxonomy gap to anyone writing an RCA.
+
+**The row is `People` / `Review`, Complaint, `Missed_Flag` Yes, on the owner's ruling of
+09-Dec-2026.** A notification was owed because eastbound I-94 through Parma and Jackson
+carries inbound automotive freight to the Jackson, Ann Arbor and Metro Detroit sites --
+the EAO-54 owed test, which turns on the customer's exposure to the subject rather than
+on whether an impact was confirmed. No supplier shutdown and no confirmed Ford production
+impact were reported, and neither removes the obligation.
+
+**`Model Classification` is blank and the warning is correct.** `Review` is not
+entry-stage, so the row owes a call, and nothing on the ticket says what the models
+decided first. That is the empty worklist reopening exactly as this file predicted it
+would: *it will reopen the next time a row leaves `Source Coverage` or `Keyword Update`*
+-- or, as here, the next time a non-entry-stage row is appended.
+
+**`smoke_app.EXPECTED` for All customer emails went 5 to 6 and `Pending` returned to
+`definitions.json`**, both in the same commit. The row is `Pending` on the rule above:
+the ticket is Open with no RCA and no approval, so nothing visible has gone back.
+
+**Baseline on 09-Dec-2026, after EAO-83:**
+
+```
+160 emails     = 129 complaints + 31 inquiries
+129 complaints = 107 confirmed misses + 22 process issues
+107 misses     =  63 Product + 44 Analyst + 0 Process
+```
+
+## The Jira check runs every four hours, not daily
+
+**Changed on the owner's instruction of 09-Dec-2026.** It had run once a day at 03:34
+UTC, which was the worst single slot available: the people who raise these tickets sit in
+**two timezones** -- Kishor Patil and Amit Kadam in America/Los_Angeles, Rohit Chorghe in
+Asia/Calcutta -- so tickets land across roughly 07:00 to 01:00 UTC and a run at 03:34 sits
+in front of the whole window. Every ticket waited for the NEXT day's run: 8 to 21 hours.
+
+**EAO-83 is the measurement.** It was created at 06:59 UTC, three and a half hours after
+the routine fired, and would have sat until 03:34 the following day -- **20 and a half
+hours**. EAO-77 had already cost a visible gap the same way, six hours after a run, and
+Ford noticed.
+
+It is `36 */4 * * *` now: 00:36, 04:36, 08:36, 12:36, 16:36 and 20:36 UTC, so the worst
+case is four hours. **The cost is six session wakes a day rather than one**, which is
+accepted because the no-change path is one JQL search and an exit -- the prompt now says
+in terms that most runs will find nothing and that this is the expected outcome, not a
+failure. Hourly was rejected: 24 times the idle cost for a lag nobody acts on at 3am.
+
+**Both of the routine's "26"s were stale and both are 28.** It said the tracker holds
+twenty-six `Event type` values (it holds 28, after `Price Fluctuation` and
+`Factory Disruption`) and told the run to post a 26-column table (28 columns, after
+`Country` and `Model Classification`). A routine that prints a column count is a routine
+that goes stale silently; check it whenever a column or an enumerated value is added.
