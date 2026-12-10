@@ -5501,3 +5501,55 @@ twenty-six `Event type` values (it holds 28, after `Price Fluctuation` and
 `Factory Disruption`) and told the run to post a 26-column table (28 columns, after
 `Country` and `Model Classification`). A routine that prints a column count is a routine
 that goes stale silently; check it whenever a column or an enumerated value is added.
+
+## `Review Backlog` is the analyst having it, knowing it, and having no capacity
+
+**EAO-84 is the third row on this sub-type and the first where it was reached by the
+owner correcting a `People` / `Review` reading.** Caterpillar asked on 09-Dec-2026 why the
+04-Dec acquisition of Alfagomma by Danfoss was never published, both companies being
+mapped Tier 1 suppliers. The ticket's own Decimal analysis said the feed was *"marked as
+not impactful during our event team's review on December 5"*, which is the `People` /
+`Review` three-part test in terms, and it was proposed that way. The owner checked the
+backend: **the portal captured it, the human-in-the-loop review captured it too, and it
+was not reported because other events were prioritised ahead of it.**
+
+**That is a different stage, a different owner and a different remedy.** `Review` is a
+look not taken, and it is People's. `Review Backlog` is a look taken, the right call
+made, and no capacity to publish -- which the owner has twice settled as **Product**,
+on EAO-61 and EAO-76, with focus `Other Control Automation` and the alert-generation
+model as the remedy. EAO-76's RCA is almost this row word for word: *"The analyst
+captured it and identified that it must be notified ... because the volume of events
+waiting to be notified left no capacity to publish it sooner."*
+
+**The test that separates them is what the analyst CONCLUDED, not what the ticket's
+summary calls the decision.** A Not Impactful disposition can be a judgement about the
+event or an artifact of a queue nobody could clear, and the ticket's prose does not
+distinguish the two -- only the backend does. **Where a ticket says "marked Not
+Impactful at review", ask whether the analyst agreed it was not impactful or simply
+never got to it.**
+
+**It supersedes the ticket, and the row says so.** `Comments` names the Decimal analysis
+it replaces, per the EAO-13 rule, because the two accounts of one event would otherwise
+sit in the tracker and in Jira saying different things.
+
+**`Model Classification` is blank and that is a worklist entry, not a gap.**
+`Review Backlog` is not entry-stage, so the row owes a call. Both sibling rows carry
+`Event`, and the ticket says the announcement was *"correctly identified as an
+acquisition involving suppliers in your network"* -- but neither statement says what the
+**models** decided, and reading an actor into them is the inference this column was made
+stored to replace. `validate.py` names it.
+
+**`Country` is `Italy`, taken from Alfagomma as the acquired company** per the EAO-61
+rule that an acquisition takes the affected company's home country rather than the
+acquirer's. **It is the one field on this row that comes from outside the record** --
+the ticket names no country -- and it is one edit to blank.
+
+**EAO-82 carries Ford's challenge to its own RCA, and the row did not reopen.** Ford
+reviewed the RCA on 09-Dec-2026 and asked EventWatch to verify the headline details on
+the associated articles, correct anything inaccurate, establish why human validation did
+not catch the discrepancies, and confirm the publication decision. The row stays
+`RCA Shared`: an answer went back, and an open action on a settled row is named in
+`Comments` and never moves the status. **It is named there precisely because the row is
+not `Pending`, so the four-hourly re-check will never look at it again** -- which is the
+cost this file already records for moving a row off `Pending`, now paid on a row that
+was never on it.
