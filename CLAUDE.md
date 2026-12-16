@@ -5553,3 +5553,80 @@ not catch the discrepancies, and confirm the publication decision. The row stays
 not `Pending`, so the four-hourly re-check will never look at it again** -- which is the
 cost this file already records for moving a row off `Pending`, now paid on a row that
 was never on it.
+
+## EAO-85: a capability question that was a miss, and the first row about a RULE
+
+**Evergy is the first new account in months and the first ticket in the book about a
+regulation rather than news about one.** They asked on 14-Dec-2026 whether the CBP interim
+final rule for foreign importers of record (Federal Register 06-Nov-2026, 91 FR 69977,
+docket USCBP-2026-1387, effective 05-Jan-2027) is monitored through Regulatory Lens, whether
+any disruptions are associated with it, and whether Resilinc can identify affected equipment
+suppliers. They added that the most recent related event they located was dated 30-Jul-2025.
+
+**It was staged an Inquiry and the owner's own response overturned it the next morning.**
+The staging read the three asks as capability questions and the dated-event remark as
+coverage validation, on the NVR precedent that a coverage question asked alongside is not an
+allegation of a miss. The response settles it the other way in four clauses: *"EventWatch
+captured the relevant reports"*; the development was *"assessed as a change to customs
+compliance procedures and was not taken forward for notification at that stage"*; *"On
+further review ... we published a bulletin"*; and *"We have also shared the importance of
+developments like this with the team, so that regulatory changes affecting customs and
+import procedures are reported proactively."*
+
+**A BULLETIN went back, so it is a Complaint.** The discharge test is what went back, and
+this file already states it: an explanation means inquiry, a bulletin or a correction or an
+admitted fault means complaint. Nothing reached Evergy until they wrote in, so under the
+delivery test it is a miss.
+
+**It is NOT the META NVIDIA Shield shape, and that was the test worth running.** There the
+guidance was silent and agreeing to a better treatment was an enhancement, not a fault. Here
+the response says this class IS monitored -- *"EventWatch tracks regulatory developments,
+including CBP announcements, customs and import-export requirements, tariffs and trade
+restrictions"* -- and that the team has since been briefed to report it. **A stated rule was
+missed rather than improved on**, which is the difference between the two.
+
+**The precedent is the GM OFAC row**, already in the book under the same `Event type`:
+*"Feeds captured but classified as not impactful; NI review missed. Re-evaluated and
+published."* Same four fields, same `Fixed` status. `People` / `Review`, `Missed_Flag` Yes,
+Severity Medium, focus `WarRoom & Decision Validation`.
+
+**`Review` rather than `Published Late`, on this file's own line between them**: a decision
+went wrong, not a clock. The development was judged procedural and not reportable, and the
+team has since been told otherwise. `Published Late` would say the call was right and the
+escalation was slow, which the response contradicts.
+
+**`Fixed` rather than `Clarification Provided`, because the corrective action is the
+bulletin.** An explanation also went back, but what discharges a miss here is publishing the
+thing that was not published. Customer Support confirmed receipt on 15-Dec and is sharing it
+with the customer and the CSM, which under the 09-Dec approval rule is the last step the
+tracker can see.
+
+**`Model Classification` is blank and the row says why.** The response states who assessed
+the development and never states what the models classified the feeds as first. `Review` is
+not entry-stage, so the row owes a call and `validate.py` names it -- the worklist working,
+not a gap. Reading an actor out of *"was assessed"* is the inference this column was made
+stored to replace.
+
+**Half the ticket is still open and that is named on the row.** Evergy's Regulatory Lens
+and supplier-identification questions sit with Bharat Devisetti while Ankit Gupta is out of
+office. The row is `Fixed`, so the four-hourly re-check will never look at it again, which
+is the cost this file already records for moving a row off `Pending`.
+
+**The general point: a question about COVERAGE can still be a question about a MISS.** The
+three asks were about capability and the answer was that we had the story and did not
+publish it. **Read what the investigation found before classifying on how the customer
+phrased it** -- the same fault as EAO-79, where an empty backend made a miss look like an
+inquiry, arriving this time from a ticket that reads entirely like an RFI.
+
+**Baseline on 16-Dec-2026:**
+
+```
+162 emails     = 130 complaints + 32 inquiries
+130 complaints = 108 confirmed misses + 22 process issues
+108 misses     =  64 Product + 44 Analyst + 0 Process
+```
+
+Audit labels went 103 / 86 / 7 to **104 / 87 / 7** with "not rendered" steady at 3 -- a
+matched pair across the two pages that share `render_customers()`, which is Evergy entering
+Customers impacted. `smoke_app.EXPECTED` does not move: EAO-84 is still `Pending`, so the
+"Under investigation" table was already drawing.
