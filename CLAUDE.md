@@ -5630,3 +5630,59 @@ Audit labels went 103 / 86 / 7 to **104 / 87 / 7** with "not rendered" steady at
 matched pair across the two pages that share `render_customers()`, which is Evergy entering
 Customers impacted. `smoke_app.EXPECTED` does not move: EAO-84 is still `Pending`, so the
 "Under investigation" table was already drawing.
+
+## Attached is enough: "our part is done" is the test, not the approval stamp
+
+**The owner's ruling of 18-Dec-2026, on EAO-84:** *do not keep EAO-84 pending, our part is done.*
+An RCA attached to the ticket is `RCA Shared`, whether or not an approval has been recorded
+beside it.
+
+**This narrows the 09-Dec rule rather than reversing it.** That one said the approval is the
+last step the tracker can see, and it was right about the direction: the record follows the
+last visible step on OUR side, because Technical Support sends it and we have no view of
+that. What it got wrong was treating the approval as the only candidate for that step.
+Attaching the RCA is the work; the approval is somebody else's queue, and a row held for it
+is a row mirroring Jira's workflow -- the exact fault the 07-Dec rule named.
+
+**So the test is whether EventWatch still owes work, not which box the ticket sits in.**
+`Pending` means no RCA, no approval and no explanation exist. One of the three is enough.
+EAO-82 happens to have had its approval two hours after the attachment, which made it look
+like the approval was what mattered; EAO-84 is the case that separates them.
+
+**I held this row for a day and asked twice, and the hold was wrong.** The 09-Dec wording
+read literally supports it, which is why I asked rather than applied -- but the owner has now
+corrected the Pending reading three times (07-Dec, 09-Dec, 18-Dec), always in the same
+direction. **When a rule and its three corrections all point one way, the next ambiguous case
+goes that way too**, and the ask costs a day of the dashboard being wrong.
+
+**Two sentences moved with the field, which is the one-edit rule and both were false.**
+`RCA Details` opened *"No RCA has been issued"* and `Comments` ended *"The ticket is Open with
+no comments and no RCA"* -- true when written on 10-Dec and false from 17-Dec 10:11 PST.
+The RCA is a `.docx` and unreadable from here, so the row says that rather than paraphrasing a
+document nobody here can open, per the EAO-55 convention. **The two open items are named in
+`Comments`**, because a row off `Pending` is a row the four-hourly re-check never looks at
+again: the approval is not recorded, and the RCA's own cause has not been read into the record.
+
+**EAO-83's `Resolution Date` is 17-Dec-2026**, taken from the ticket's own `resolutiondate`
+when it closed. The row left `Pending` on 09-Dec, so the re-check had stopped scanning it and
+the date had to be noticed by hand -- the cost this file already records for that move, now
+paid for the second time in two days on two different rows. **A row that goes to
+`Clarification Provided` or `RCA Shared` before its ticket closes will never get its
+resolution date automatically.** Nothing on the dashboard moves: no cycle-time figure is
+computed anywhere in the app.
+
+**Zero `Pending` rows again, so the arithmetic follows the data as usual**: `records.py`
+draws its `st.info` fallback, `smoke_app.EXPECTED` for All customer emails went 6 to 5, and
+`export_definitions.py` pruned `Pending` out of `definitions.json` -- both edges in the one
+commit, because `definitions_export` fails in between.
+
+**Baseline on 18-Dec-2026, unchanged:**
+
+```
+162 emails     = 130 complaints + 32 inquiries
+130 complaints = 108 confirmed misses + 22 process issues
+108 misses     =  64 Product + 44 Analyst + 0 Process
+```
+
+Audit holds at 104 / 87 / 7 with "not rendered" steady at 3, and `validate.py` still names
+EAO-84 and EAO-85 on the `model_classification` worklist.
