@@ -5686,3 +5686,83 @@ commit, because `definitions_export` fails in between.
 
 Audit holds at 104 / 87 / 7 with "not rendered" steady at 3, and `validate.py` still names
 EAO-84 and EAO-85 on the `model_classification` worklist.
+
+## EAO-89: the RCA settles the STAGE and leaves the bucket open
+
+**Appended 28-Dec-2026 on the owner's instruction, with the RCA text pasted in.** Eaton
+asked on 22-Dec why no EventWatch alert covered the Aspia data breach, citing Aspia's own
+trust-portal notice, and whether the event is relevant to the Insurance and Finance
+industry classification. The RCA: *"The EventWatch feed harvesting algorithms did not
+capture the relevant news feeds"*, and *"a feed-capture gap that prevented the relevant
+articles from entering the subsequent AI classification and human-in-the-loop review
+workflow"*. A bulletin was published after the inquiry; no WarRoom, because Aspia is not
+mapped as a supplier by the customer.
+
+**It is a Complaint on the discharge test: what went back was a BULLETIN.** An explanation
+would have made it an inquiry; publishing the thing we had not published is a correction.
+**And `Missed_Flag` is Yes although the supplier is unmapped**, which is the EAO-55 rule
+rather than the NVR one -- *absence of supplier mapping is not absence of reportability*,
+and we established reportability ourselves by publishing.
+
+**The bucket is NOT settled, and this is the EAO-80 shape exactly.** *"A feed-capture gap"*
+is generic across both entry-stage buckets: compare EAO-25's two halves, Laredo's *"a
+keyword gap in the feed harvesting algorithm"* against FXI's *"the sources were not in the
+vendor's monitoring network"*. EAO-89 carries neither clause. So `Keyword Update` stands as
+the staged reading, the row says so, and the vendor ticket raised to establish the
+underlying cause is what will answer it.
+
+**The RCA's preventive measure leans the other way and is not evidence.** It proposes
+broadening *regional and industry-specific source coverage* through an additional vendor,
+which is source-gap language on a Nordic event. EAO-80 is the precedent that a remedy
+direction is not proof of a cause -- there the flag was raised on the day of staging, was
+the right instinct, and still did not change the filing until the owner's sentence did.
+
+**`Country` is `Sweden`, and the convention is the BREACHED COMPANY's home country.** All
+nineteen `Cyber Attack` rows read that way -- Murata and Daiwa Living are Japan, Nidec
+Chaun Choung is Taiwan, Gindre India is India -- so the title's *"Affecting Operations in
+Finland and Norway"* is scope, not location. **That also kept this out of the EAO-81 trap**:
+Sweden already has its ISO code and its map anchor, so no code change rode on the append.
+Finland and Norway are in neither map and would have needed both.
+
+**No `Staged from Jira` preamble**, per the EAO-82 rule: the owner supplied the RCA and
+settled the status before the row existed, so a marker saying no human has looked at it
+would be false the day it was written. The sub-type is still a guess and the row says that
+in its own words instead.
+
+**Aashray Thakkar's 27-Dec review is recorded because it is an open action on a settled
+row.** He asked for the news vendor's response to be added before the RCA goes to the
+customer, and questioned its claim that new vendor onboarding is *planned*, saying it is
+already done for the five event types planned. The row is `RCA Shared` on the owner's
+*"nothing is pending from our end"*, so the four-hourly re-check will never look at it
+again and that is where a human reads it.
+
+## The baseline reported in chat had been wrong for days
+
+**Recomputed on 28-Dec-2026 and found to disagree with what this session had been
+reporting on every idle run.** The figures quoted were `165 = 133 complaints + 32
+inquiries`, `110 misses`, `45 Analyst`. The tracker held `165 = 131 + 34`, `109 misses`,
+`44 Analyst` -- wrong on four of the six numbers.
+
+**Nothing on the dashboard was ever wrong.** Every figure there is computed from the CSV,
+and all four gates passed throughout. The error was confined to the numbers typed into
+chat reports: they were carried forward from a stale snapshot instead of being recomputed,
+which is this file's own standing rule -- *numbers in prose are computed, never typed* --
+broken in the one place the file does not police, a chat message rather than a page.
+
+**The rule, extended: recompute the baseline from the CSV before quoting it, every time.**
+A baseline is a property of the data on the day. Repeating one across runs is the same
+fault as a stale `Staged from Jira` preamble or a sentence explaining a blank that has
+since been filled, and it is harder to catch, because no gate reads a chat message.
+
+**Baseline on 28-Dec-2026, after EAO-89:**
+
+```
+166 emails     = 132 complaints + 34 inquiries
+132 complaints = 110 confirmed misses + 22 process issues
+110 misses     =  66 Product + 44 Analyst + 0 Process
+```
+
+Entry-stage misses are 47 of 110 (25 source, 22 keyword); 63 carry a recorded model call.
+Audit labels hold at 104 / 87 / 7 with "not rendered" steady at 3, and
+`smoke_app.EXPECTED` does not move: the row is `RCA Shared`, so the Pending count stays at
+zero and "Under investigation" goes on drawing its fallback.
