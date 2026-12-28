@@ -5766,3 +5766,53 @@ Entry-stage misses are 47 of 110 (25 source, 22 keyword); 63 carry a recorded mo
 Audit labels hold at 104 / 87 / 7 with "not rendered" steady at 3, and
 `smoke_app.EXPECTED` does not move: the row is `RCA Shared`, so the Pending count stays at
 zero and "Under investigation" goes on drawing its fallback.
+
+## EAO-90: the RCA confirms a staged reading, and names the EAO-55 fault again
+
+**Appended 28-Dec-2026 on the owner's instruction, with the RCA text pasted in.** META
+reported on 23-Dec that BIS added 47 entities to the Entity List on 22-Dec, publication
+backdated to 18-Dec, and that no notification or WarRoom appeared in their org. The row
+had been held since the 23rd on a staged `People` / `Review`, chosen from the three
+`Regulatory Change` analyst misses already in the book -- GM OFAC, EAO-23 and EAO-85, all
+US federal announcements in English, all Medium, Improvement and
+`WarRoom & Decision Validation`. **The RCA confirms it at every step rather than leaving
+it inferred**: the articles were captured, they reached human-in-the-loop review, and the
+reporting team closed them Not Impactful.
+
+**The cause is the EAO-55 fault, a second time, and the RCA says so in its own words:**
+*"The reporting team incorrectly considered the absence of supplier mapping as sufficient
+grounds for classifying the event as Not Impactful."* EAO-55 stated the rule --
+**absence of supplier mapping is not absence of reportability** -- and this row is the
+rule being broken on a regulatory event. An internal Nonconformity was raised and the
+guidelines reinforced at a refresher session.
+
+**Complaint on the discharge test: a bulletin was published after the inquiry.** And
+`Missed_Flag` is Yes although nothing was mapped, because **we established reportability
+ourselves by republishing once we looked** -- the same reasoning EAO-89 carries three
+rows earlier, where the supplier was also unmapped.
+
+**`Improvement`, not `Bug`, on the 27-Oct test**: name the defect and what was changed.
+There is no software defect here; what changed is a judgement and a refresher.
+
+**One discrepancy is left standing on the row rather than resolved.** The ticket says the
+update *directly impacted a META Tier 1 supplier*; the RCA says *none of the entities
+involved were mapped as suppliers within the Resilinc database*. Those are not a
+contradiction about what failed -- they are a question about the customer's supplier
+mapping -- so the row names it and is not filed under it.
+
+**`Model Classification` is blank and the worklist went 5 to 6.** `Review` is not
+entry-stage, so the row is asked what the models decided first, and the RCA states who
+made the Not Impactful call without ever saying what the models classified the feeds as.
+That is the EAO-79 shape, where the blank stood until the owner answered from the backend.
+
+**Baseline on 28-Dec-2026, after EAO-90:**
+
+```
+167 emails     = 133 complaints + 34 inquiries
+133 complaints = 111 confirmed misses + 22 process issues
+111 misses     =  66 Product + 45 Analyst + 0 Process
+```
+
+Entry-stage holds at 47 of 111; 64 carry a recorded model call. Audit labels are unmoved
+at 104 / 87 / 7 with "not rendered" steady at 3 -- META is already on every account table
+-- and `smoke_app.EXPECTED` does not move, the row being `RCA Shared`.
